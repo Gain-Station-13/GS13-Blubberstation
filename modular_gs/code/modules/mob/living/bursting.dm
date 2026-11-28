@@ -5,11 +5,11 @@
 #define BURSTING_FLAVOR_PROB_MIN 0.05 ///Minimum message frequency at 0% capacity
 
 #define BURSTING_ABOUT_TO_BURST "near_bursting" ///Trait used for checking if they're about to burst
-#define BURSTING_DELAY_BURST_SECONDS 180 ///How long to delay if clicking the delay bursting button in the TGUI popup
-#define BURSTING_DELAY_BURST_SECONDS_SHORT 30 ///How long to delay the TGUI popup if bursting was cancled because bursting was inturupted
+#define BURSTING_DELAY_BURST_SECONDS 300 SECONDS ///How long to delay if clicking the delay bursting button in the TGUI popup
+#define BURSTING_DELAY_BURST_SECONDS_SHORT 30 SECONDS ///How long to delay the TGUI popup if bursting was cancled because bursting was inturupted
 #define BURSTING_CONFIRM "Burst Now!" ///Button text
 #define BURSTING_DENY "Delay" ///Button text
-#define BURSTING_ANIMATE_TIME 6 ///How long in seconds the animation in seconds for bursting should play
+#define BURSTING_ANIMATE_TIME_SECONDS 6 SECONDS///How long in seconds the animation in seconds for bursting should play
 #define BURSTING_ANIMATE_SCALE_X 1.8 ///How much the player is expanded when exploding
 #define BURSTING_ANIMATE_SCALE_Y 1.1
 
@@ -186,9 +186,9 @@
 	var/relative_fullness = max(fullness - BURSTING_FULLNESS_MIN_THRESHOLD, 0)
 	var/relative_fatness = max(fatness - fatness_bursting_pref  * (1 - BURSTING_FATNESS_MIN_THRESHOLD), 0)
 
-	bursting_capacity_fullness = fullness_bursting_pref != 0 ? relative_fullness / fullness_bursting_pref  : BURSTING_PREF_DISABLED ///Our glutton's fullness percentage, -1 flag if disabled
-	bursting_capacity_fatness = fatness_bursting_pref != 0 ? relative_fatness / relative_fatness_threshold : BURSTING_PREF_DISABLED ///Our glutton's fatness percentage, -1 flag if disabled
-	bursting_capacity_percentage = max(bursting_capacity_fullness, bursting_capacity_fatness) ///Use the greater percentage to determine if our glutton should burst, -1 if bursting types are disabled
+	bursting_capacity_fullness = fullness_bursting_pref != 0 ? relative_fullness / fullness_bursting_pref  : BURSTING_PREF_DISABLED
+	bursting_capacity_fatness = fatness_bursting_pref != 0 ? relative_fatness / relative_fatness_threshold : BURSTING_PREF_DISABLED
+	bursting_capacity_percentage = max(bursting_capacity_fullness, bursting_capacity_fatness)
 	var/burst_type_fullness = bursting_capacity_fullness >= bursting_capacity_fatness
 
 
@@ -288,18 +288,18 @@
 			)
 
 		if (burst_choice != BURSTING_CONFIRM) //They either closed the window or clicked delay, so delay for the normal delay
-			addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS SECONDS)
+			addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS)
 			return
 
 		//Start the burst if confirm is clicked, which will animate our character swelling and start a callback for our bursting function
 		visible_message(span_warning("[src]'s body lets out a rumble, they're about to burst!"), span_warning("Your body rumbles, you're about to burst!"))
 		if(!do_after(src, 5 SECONDS, src)) //Delay for just a moment to make sure they want it, but delay the TGUI popup for a shorter time incase bursting got inturupted
 			visible_message(span_warning("[src] manages to hold themselves together for now..."), span_warning("Your able to hold yourself together... for now"))
-			addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS_SHORT SECONDS)
+			addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS_SHORT)
 			return
 
 	//No saving them now, they're gonna burst!
-	addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS SECONDS)
+	addtimer(TRAIT_CALLBACK_REMOVE(src, BURSTING_ABOUT_TO_BURST, TRAUMA_TRAIT), BURSTING_DELAY_BURST_SECONDS)
 	SEND_SIGNAL(src, COMSIG_LIVING_BURSTING_TRANSFORM_SIGNAL) //send signal that the bursting code is doing transforms, might be handy
 	visible_message(span_warning("[src] begins to swell as they're overwhelmed by their [burst_type ? "fullness" : "fatness"]!"), span_warning("Your body begins to swell as your [burst_type ? "fullness" : "fatness"] overwhelms you!"))
 	var/matrix/scale_transform = matrix()
@@ -307,10 +307,10 @@
 		abs(BURSTING_ANIMATE_SCALE_X * cos(lying_angle) + BURSTING_ANIMATE_SCALE_Y * sin(lying_angle)),
 		abs(BURSTING_ANIMATE_SCALE_Y * cos(lying_angle) + BURSTING_ANIMATE_SCALE_X * sin(lying_angle))
 	)
-	addtimer(CALLBACK(src, PROC_REF(burst_glutton)), BURSTING_ANIMATE_TIME SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(burst_glutton)), BURSTING_ANIMATE_TIME_SECONDS)
 	playsound(src.loc, BURSTING_CRESCENDO, BURSTING_SOUND_VOLUME, 1, 1, 1.2, ignore_walls = FALSE, volume_preference = /datum/preference/numeric/volume/sound_bursting)
-	animate(src, time = BURSTING_ANIMATE_TIME SECONDS, transform = transform * scale_transform, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
-	Stun(BURSTING_ANIMATE_TIME SECONDS, TRUE)
+	animate(src, time = BURSTING_ANIMATE_TIME_SECONDS, transform = transform * scale_transform, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	Stun(BURSTING_ANIMATE_TIME_SECONDS, TRUE)
 
 /**
  * Handles the final checks before doing bursting, if the
@@ -367,9 +367,9 @@
 
 	//Start removing weight if needed
 	var/weight_target = fatness_bursting_pref * (1 - BURSTING_FATNESS_MIN_THRESHOLD) - BURSTING_BUFFER_REDUCTION
-	if (fatness > weight_target) //Check to see if just removing specific hiders was enough, otherwise do further reductions
+	if (fatness > weight_target) //Check to see if just removing specific hiders was enough, otherwise do further reductions to the player's fatness
 		adjust_fatness(-(fatness - weight_target), FATTENING_TYPE_ALMIGHTY, TRUE) //Use almighty to bypass pref check since they've already consented to burst
-		if (fatness > weight_target)
+		if (fatness > weight_target) //Check again if the fatness is bellow the threshold, if not, THEN adjust the perma fat as a last resort
 			adjust_perma(-(fatness - weight_target), FATTENING_TYPE_ALMIGHTY, TRUE)
 
 /**
@@ -400,7 +400,10 @@
 
 	Unconscious(5 SECONDS, TRUE) //Bursting is intense, knock the player out for a bit
 
-//Handles if damage should be applied to the player during bursting, if set to safe, does returns doing nothing
+/**
+ * Handles if damage should be applied to the player during bursting.
+ * Returns without doing anything if the pref is not injure or crit.
+ */
 /mob/living/carbon/human/proc/do_burst_damage(bursting_pref)
 	if (bursting_pref != BURSTING_PREF_INJURE && bursting_pref != BURSTING_PREF_CRIT)
 		return
@@ -444,7 +447,7 @@
 #undef BURSTING_DELAY_BURST_SECONDS_SHORT
 #undef BURSTING_CONFIRM
 #undef BURSTING_DENY
-#undef BURSTING_ANIMATE_TIME
+#undef BURSTING_ANIMATE_TIME_SECONDS
 #undef BURSTING_ANIMATE_SCALE_X
 #undef BURSTING_ANIMATE_SCALE_Y
 
