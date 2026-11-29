@@ -19,20 +19,20 @@
 	venue_value = FOOD_PRICE_NORMAL
 	crafting_complexity = FOOD_COMPLEXITY_3
 
-/obj/item/food/burger/hoardburger
+/obj/item/food/hoardburger
 	name = "Hoardburger"
 	desc = "A monument to greed. There are rumors that some can eat this in one bite."
 	icon = 'modular_gs/icons/obj/food/food96x32.dmi'
 	icon_state = "hoardburger"
 	max_volume = 700
 	bite_consumption = 7
-//	pixel_x = -16
-	pixel_y = -32
-	inhand_x_dimension = 128
-	inhand_y_dimension = 32
+// //	pixel_x = -16
+// 	pixel_y = -32
+// 	inhand_x_dimension = 128
+// 	inhand_y_dimension = 32
 	food_reagents = list(/datum/reagent/consumable/nutriment = 200, /datum/reagent/consumable/nutriment/vitamin = 20)
 	tastes = list("meat" = 1, "veggies" = 1, "grease" = 1, "bun" = 1, , "overwhelming surge of calories" = 10)
-	foodtypes = GRAIN | DAIRY | MEAT | VEGETABLES
+	foodtypes = MEAT|VEGETABLES|GRAIN|DAIRY|FRIED|BREAKFAST
 	venue_value = FOOD_PRICE_NORMAL
 	crafting_complexity = FOOD_COMPLEXITY_3
 

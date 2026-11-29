@@ -985,10 +985,10 @@ GLOBAL_LIST_INIT(common_loot, list( //common: basic items
 	list(
 		/obj/item/trash/fatoray_scrap1 = 2,
 		/obj/item/trash/fatoray_scrap2 = 2,
-		/obj/item/metal_food/mfries = 1,
-		/obj/item/metal_food/mram = 1,
-		/obj/item/metal_food/mburger_calorite = 1,
-		/obj/item/metal_food/mburger = 1,
+		/obj/item/metal_food/fries = 1,
+		/obj/item/metal_food/ram = 1,
+		/obj/item/metal_food/burger_calorite = 1,
+		/obj/item/metal_food/burger = 1,
 	) = 200,
 	//GS13 EDIT END
 	/obj/item/rack_parts = 75

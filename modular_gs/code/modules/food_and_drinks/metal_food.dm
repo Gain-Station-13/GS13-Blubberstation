@@ -37,27 +37,27 @@
 /obj/item/metal_food/Initialize(mapload)
 	. = ..()
 
-/obj/item/metal_food/mburger
+/obj/item/metal_food/burger
 	name = "Metal Burger"
 	desc = "A bunch of metal clumped together, vaguely resembling a burger. Synthetics would likely find this yummy."
 	icon_state = "mburger"
 	crunch_value = 15
 
-/obj/item/metal_food/mburger_calorite
+/obj/item/metal_food/burger_calorite
 	name = "Calorite Burger"
 	desc = "A bunch of metal clumped together, vaguely resembling a burger. Synthetics would likely find this yummy."
 	icon_state = "mburger_calorite"
 	crunch_value = 35
 
-/obj/item/metal_food/mram
+/obj/item/metal_food/ram
 	name = "Old RAM module"
 	desc = "It's an obsolete RAM module. You can see some dust on it and spoiled electronics. Synthetics would likely find this yummy!"
 	icon_state = "mRAM"
 	crunch_value = 1
 	crunch_left = 4
 
-/obj/item/metal_food/mfries
-	name = "Fried rods"
+/obj/item/metal_food/fries
+	name = "Fried Rods"
 	desc = "It looks like fries, but made out of metal. Can we call it french rods? Synthetics would likely find this yummy!"
 	icon_state = "mfrench_rods"
 	crunch_value = 1

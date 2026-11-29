@@ -111,7 +111,7 @@
 				/obj/item/gun/energy/fatoray/stunning = 99,
 				/obj/item/gun/energy/fatoray/stunning/antag = 99,
 				//FOOD & CONSUMABLES
-				/obj/item/metal_food/mburger_calorite = 99,
+				/obj/item/metal_food/burger_calorite = 99,
 				/obj/item/food/burger/greaseburger = 99,
 				/obj/item/slimepotion/weightratepotions = 99,
 				/obj/item/stack/sheet/mineral/calorite/ten = 99,
