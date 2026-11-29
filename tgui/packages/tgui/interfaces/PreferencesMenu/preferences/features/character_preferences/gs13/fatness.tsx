@@ -132,6 +132,6 @@ export const bursting_enable_creaking_sounds: FeatureToggle = {
 export const glutton_uncontrolled_burst: FeatureToggle = {
   name: 'Uncontrolled bursting',
   description:
-    "Toggles if you'd like to automatically burst once your limit is met. Can lead to premature ends to RP, USE WITH CAUTION NOT IN SAFE MODE!! Applies for ALL forms of bursting.",
+    "Toggles if you'd like to automatically burst once your limit is met. Use this setting with caution as it activate bursting with little warning",
   component: CheckboxInput,
 };
