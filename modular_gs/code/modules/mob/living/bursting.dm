@@ -360,6 +360,7 @@
 		visible_message(span_warning("[src]'s body lets out a final creak before bursting!"), span_warning("You feel your body let out a creak as the pressure becomes too much before bursting!"))
 
 		bursting_handle_weight_reduction()
+		handle_inflation_burst()
 		do_burst(bursting_pref)
 
 /**
@@ -388,8 +389,6 @@
 		adjust_fatness(-(fatness - weight_target), FATTENING_TYPE_ALMIGHTY, TRUE) //Use almighty to bypass pref check since they've already consented to burst
 		if (fatness > weight_target) //Check again if the fatness is bellow the threshold, if not, THEN adjust the perma fat as a last resort
 			adjust_perma(-(fatness - weight_target), FATTENING_TYPE_ALMIGHTY, TRUE)
-
-	handle_inflation_burst(client?.prefs?.read_preference(/datum/preference/numeric/helplessness/inflation_bursting))
 
 /**
  * Handles the finalization of bursting, slecting
@@ -460,7 +459,9 @@
 
 	return BURSTING_TYPE_INFLATION
 
-/mob/living/carbon/human/proc/handle_inflation_burst(inflation_bursting_pref)
+/mob/living/carbon/human/proc/handle_inflation_burst()
+	var/inflation_bursting_pref = client?.prefs?.read_preference(/datum/preference/numeric/helplessness/inflation_bursting)
+
 	if (inflation_bursting_pref <= 0)
 		return
 
