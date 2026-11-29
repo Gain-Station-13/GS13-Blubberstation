@@ -1,0 +1,7 @@
+author: "Grarem"
+delete-after: True
+changes:
+  - rscadd: "Near Bursting Creaks and Uncontrolled Bursting Prefs"
+  - bugfix: "Cryo gibbing leaving bodies behind if they were buckled"
+  - bugfix: "Animation issues for bursting"
+  - refactor: "Small refactor to bursting.dm for readability"
