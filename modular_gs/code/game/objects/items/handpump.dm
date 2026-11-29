@@ -36,4 +36,24 @@
 		return MAX_PUMP_SLOW
 	
 	// linear function. Will equal to `MIN_PUMP_SLOW` at `PUMP_MAX_PRESSURE`. Will equal to `MAX_PUMP_SLOW` at `VOLUME_PUMP_MAX_OUTPUT_PRESSURE`.
+	// Specifically, the output of this function will look like this:
+	/*
+	-------------------------|
+	.|                       |
+	Y|             /---------|
+	.|            /          |
+	.|           /           |
+	.|          /            |
+	.|         /             |
+	X|--------/              |
+	.|                       |
+	----------Z----M---------|
+	The X axis represents the person inside the person
+	The Y axis represents the multiplicative slowdown for pumping (2 means it takes twice as long, 4 means it takes 4 times as long etc)
+	where:
+	X = MIN_PUMP_SLOW
+	Y = MAX_PUMP_SLOW
+	Z = PUMP_MAX_PRESSURE
+	M = VOLUME_PUMP_MAX_OUTPUT_PRESSURE
+	*/
 	return ((PUMP_SLOW_RANGE) * (pressure - MIN_PUMP_SLOW) / (MAX_MIN_PRESSURE_DIFF)) + MIN_PUMP_SLOW
