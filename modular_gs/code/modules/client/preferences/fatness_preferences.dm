@@ -192,7 +192,7 @@
 	return
 
 /datum/preference/toggle/bursting_enable_creaking_sounds
-	category = GLUTTON_BURSTING_PREFRENCES
+	category = BURSTING_PREFERENCES
 	savefile_identifier = PREFERENCE_CHARACTER
 	savefile_key = "bursting_enable_creaking_sounds"
 	default_value = FALSE
@@ -201,7 +201,7 @@
 	return
 
 /datum/preference/toggle/glutton_uncontrolled_burst
-	category = GLUTTON_BURSTING_PREFRENCES
+	category = BURSTING_PREFERENCES
 	savefile_identifier = PREFERENCE_CHARACTER
 	savefile_key = "glutton_uncontrolled_burst"
 	default_value = FALSE

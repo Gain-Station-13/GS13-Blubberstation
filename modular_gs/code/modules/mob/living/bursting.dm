@@ -195,7 +195,7 @@
 
 	bursting_capacity_fullness = fullness_bursting_pref != 0 ? relative_fullness / fullness_bursting_pref  : BURSTING_PREF_DISABLED
 	bursting_capacity_fatness = fatness_bursting_pref != 0 ? relative_fatness / relative_fatness_threshold : BURSTING_PREF_DISABLED
-	var/bursting_capacity_inflation = inflation_bursting_pref != 0 ? inflation_value / inflation_bursting_pref : -1
+	var/bursting_capacity_inflation = inflation_bursting_pref != 0 ? inflation_value / inflation_bursting_pref : BURSTING_PREF_DISABLED
 	bursting_capacity_percentage = max(bursting_capacity_fullness, bursting_capacity_fatness, bursting_capacity_inflation)
 	var/burst_type_fullness = bursting_capacity_fullness >= bursting_capacity_fatness || bursting_capacity_inflation >= bursting_capacity_fatness
 
@@ -217,7 +217,8 @@
 	if (HAS_TRAIT(src, BURSTING_ABOUT_TO_BURST))
 		return FALSE
 
-	trigger_glutton_burst(burst_type_fullness, bursting_type_pref)
+	var/bursting_type = get_bursting_type(bursting_capacity_fullness, bursting_capacity_fatness, bursting_capacity_inflation)
+	trigger_glutton_burst(bursting_type, bursting_type_pref)
 	return TRUE
 
 /**
@@ -388,7 +389,7 @@
 		if (fatness > weight_target) //Check again if the fatness is bellow the threshold, if not, THEN adjust the perma fat as a last resort
 			adjust_perma(-(fatness - weight_target), FATTENING_TYPE_ALMIGHTY, TRUE)
 
-		handle_inflation_burst(client?.prefs?.read_preference(/datum/preference/numeric/helplessness/inflation_bursting))
+	handle_inflation_burst(client?.prefs?.read_preference(/datum/preference/numeric/helplessness/inflation_bursting))
 
 /**
  * Handles the finalization of bursting, slecting
@@ -443,6 +444,12 @@
 		apply_damage(bursting_limb_damage, BRUTE, BODY_ZONE_R_LEG, forced = TRUE)
 
 	if (bursting_capacity_fullness > 1) //Wreck the stomach if they were too full
+		adjust_organ_loss(ORGAN_SLOT_STOMACH, bursting_stomach_damage)
+
+	var/inflation_bursting_pref = client?.prefs?.read_preference(/datum/preference/numeric/helplessness/inflation_bursting)
+	var/bursting_capacity_inflation = inflation_bursting_pref != 0 ? inflation_value / inflation_bursting_pref : -1
+
+	if (bursting_capacity_inflation > 1)
 		adjust_organ_loss(ORGAN_SLOT_STOMACH, bursting_stomach_damage)
 
 /mob/living/carbon/human/proc/get_bursting_type(fullness_threshold, fatness_threshold, inflation_threshold)
