@@ -34,25 +34,25 @@
 	name = "StarKist Bottle"
 	desc = "A big bottle of Sunkist - for all your chuggin' needs."
 	icon_state = "bigbottle_fan"
-	list_reagents = list(/datum/reagent/consumable/sodawater = 20, /datum/reagent/consumable/orangejuice = 60)
+	list_reagents = list(/datum/reagent/consumable/sodawater = 40, /datum/reagent/consumable/orangejuice = 60)
 
 /obj/item/reagent_containers/cup/bigbottle/cola
 	name = "GT-Cola Bottle"
 	desc = "A big bottle of GT-Cola - for all your chuggin' needs."
 	icon_state = "bigbottle_cola"
-	list_reagents = list(/datum/reagent/consumable/space_cola = 80)
+	list_reagents = list(/datum/reagent/consumable/space_cola = 100)
 
 /obj/item/reagent_containers/cup/bigbottle/spaceup
 	name = "Space-Up! Bottle"
 	desc = "A big bottle of Space-Up! - for all your chuggin' needs."
 	icon_state = "bigbottle_spr"
-	list_reagents = list(/datum/reagent/consumable/space_up = 60, /datum/reagent/consumable/sodawater = 20)
+	list_reagents = list(/datum/reagent/consumable/space_up = 70, /datum/reagent/consumable/sodawater = 30)
 
 /obj/item/reagent_containers/cup/bigbottle/fizz
 	name = "Fizz-Wizz Bottle"
 	desc = "A big bottle of Fizz-Wizz - for all your chuggin' needs."
 	icon_state = "bigbottle_fizz"
-	list_reagents = list(/datum/reagent/consumable/space_cola = 50, /datum/reagent/consumable/fizulphite = 30)
+	list_reagents = list(/datum/reagent/consumable/space_cola = 70, /datum/reagent/consumable/fizulphite = 30)
 
 
 //code for overlays of big bottles
