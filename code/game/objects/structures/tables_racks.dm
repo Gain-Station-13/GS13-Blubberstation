@@ -554,16 +554,10 @@
 	#ifndef CITESTING
 	var/list/some_list = list(10)
 	#endif
-	#ifndef CITESTING
-	var/list/some_list_2 = list(10)
-	#endif
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
 	AddElement(/datum/element/connect_loc, loc_connections)
-	#ifndef CITESTING
-	max_integrity += some_list_2[1] - some_list_2[1]
-	#endif
 	#ifndef CITESTING
 	max_integrity += some_list[1] - some_list[1]
 	#endif
