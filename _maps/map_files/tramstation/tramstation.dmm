@@ -31020,7 +31020,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/processing)
 "jPK" = (
-/mob/living/carbon/human/species/monkey/punpun,
+/mob/living/basic/mothroach/bar,
 /obj/structure/cable,
 /obj/machinery/holopad,
 /turf/open/floor/iron/dark/small,
@@ -38899,7 +38899,7 @@
 "mmO" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/structure/table/wood/fancy/orange,
-/obj/item/metal_food/mburger_calorite{
+/obj/item/metal_food/burger_calorite{
 	pixel_x = 0;
 	pixel_y = 4
 	},
