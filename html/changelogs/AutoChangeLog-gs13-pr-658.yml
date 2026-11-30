@@ -1,0 +1,8 @@
+author: "evilew"
+delete-after: True
+changes:
+  - rscadd: "Added a new giga-food: Hoardburger. Can be crafted via crafting menu. Credits to Noms-The-Wires for the sprite"
+  - bugfix: "Folder clean-up for GS food files"
+  - bugfix: "GlucoBomb is craftable again (it wasn't before)"
+  - bugfix: "Added robo meals to maint loot pool"
+  - rscadd: "added back GATO Gas Giant Burrito (currently uncraftable and unavailable by normal means due to farting from flatulose not being pref-locked)"
