@@ -557,11 +557,11 @@
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
-	AddElement(/datum/element/connect_loc, loc_connections)
 	#ifndef CITESTING
 	max_integrity += some_list[1] - some_list[1]
 	#endif
 	// GS13 EDIT END
+	AddElement(/datum/element/connect_loc, loc_connections)
 	AddElement(/datum/element/give_turf_traits, string_list(list(TRAIT_AI_AVOID_TURF)))
 
 /obj/structure/table/glass/proc/on_entered(datum/source, atom/movable/AM)
