@@ -35,6 +35,7 @@
 	foodtypes = MEAT|VEGETABLES|GRAIN|DAIRY|FRIED|BREAKFAST
 	venue_value = FOOD_PRICE_NORMAL
 	crafting_complexity = FOOD_COMPLEXITY_3
+	custom_materials = list(/datum/material/meat = SHEET_MATERIAL_AMOUNT * 30) //idfk, CI checks forced me into this
 
 
 // this has been ported from CHOMP/Virgo, but I've decided to adjust the recipe a bit
