@@ -535,6 +535,9 @@ export function MainPage(props: MainPageProps) {
   }
 
   // GS13 EDIT
+  const MasterFatnessPref = {
+    ...data.character_preferences.master_wg_pref,
+  };
   const WGPreferences = {
     ...data.character_preferences.wg_prefs,
   };
@@ -566,6 +569,7 @@ export function MainPage(props: MainPageProps) {
   const [currentPrefPage, setCurrentPrefPage] = useState(PrefPage.CharBasics);
 
   let prefPageContents;
+  let masterFatnessPref; // GS13 EDIT
   let BFI_stages; // GS13 EDIT
   let helplessness_contents; // GS13 EDIT
   let blueberry_contents; // GS13 EDIT
@@ -586,15 +590,24 @@ export function MainPage(props: MainPageProps) {
       break;
     case PrefPage.Visual:
       prefPageContents = (
-        <PreferenceList
-          randomizations={getRandomization(
-            contextualPreferences,
-            serverData,
-            randomBodyEnabled,
+        // GS13 EDIT adds ERP master switch warning
+        <>
+          {!data.master_erp_enabled && (
+            <NoticeBox>
+              Some character creation features are hidden due to your ERP settings. Check the ERP tab in the game settings.
+            </NoticeBox>
           )}
-          preferences={contextualPreferences}
-          maxHeight="auto"
-        />
+          <PreferenceList
+            randomizations={getRandomization(
+              contextualPreferences,
+              serverData,
+              randomBodyEnabled,
+            )}
+            preferences={contextualPreferences}
+            maxHeight="auto"
+          />
+        </>
+        // GS13 END EDIT
       );
       break;
     case PrefPage.Lore:
@@ -644,6 +657,24 @@ export function MainPage(props: MainPageProps) {
       break;
     // GS13 EDIT
     case PrefPage.WGprefs:
+      masterFatnessPref = (
+        <NoticeBox>
+        <Section>
+          <b>Master Weight Gain Switch</b>
+        <Divider />
+        This setting is required for all other weight gain preferences to be active. Disabling it will act as if you disabled all methods of weight gain, while also NOT reseting the values of the individual settings. This setting is required to be on in order to gain weight. IMPORTANT: This setting is overriden by taking any helplessness quirks.
+        <PreferenceList
+          randomizations={getRandomization(
+            MasterFatnessPref,
+            serverData,
+            randomBodyEnabled,
+          )}
+          preferences={MasterFatnessPref}
+          maxHeight="auto"
+        />
+        </Section>
+        </NoticeBox>
+      )
       prefPageContents = (
         <Section>
         <b>Weight gain preferences</b>
@@ -654,6 +685,9 @@ export function MainPage(props: MainPageProps) {
           you can also control whether you want to participate in more extreme
           aspects of gaining weight.
         </BlockQuote>
+        <NoticeBox>
+          IMPORTANT: All of these preferences are overriden by taking any helplessness quirks.
+        </NoticeBox>
         <PreferenceList
           randomizations={getRandomization(
             WGPreferences,
@@ -671,15 +705,15 @@ export function MainPage(props: MainPageProps) {
           <br />
           <br />
           <LabeledList>
-            <LabeledList.Item label="Rounded">170</LabeledList.Item>
-            <LabeledList.Item label="Fat">250</LabeledList.Item>
-            <LabeledList.Item label="Very fat">330</LabeledList.Item>
-            <LabeledList.Item label="Obese">440</LabeledList.Item>
-            <LabeledList.Item label="Morbidly obese">840</LabeledList.Item>
-            <LabeledList.Item label="Extremely obese">1240</LabeledList.Item>
-            <LabeledList.Item label="Barely mobile">1840</LabeledList.Item>
-            <LabeledList.Item label="Immobile">2540</LabeledList.Item>
-            <LabeledList.Item label="Blob">3440</LabeledList.Item>
+            <LabeledList.Item label="Rounded">150</LabeledList.Item>
+            <LabeledList.Item label="Fat">300</LabeledList.Item>
+            <LabeledList.Item label="Very fat">450</LabeledList.Item>
+            <LabeledList.Item label="Obese">600</LabeledList.Item>
+            <LabeledList.Item label="Morbidly obese">890</LabeledList.Item>
+            <LabeledList.Item label="Extremely obese">1480</LabeledList.Item>
+            <LabeledList.Item label="Barely mobile">2100</LabeledList.Item>
+            <LabeledList.Item label="Immobile">2950</LabeledList.Item>
+            <LabeledList.Item label="Blob">4430</LabeledList.Item>
           </LabeledList>
           <br />
         </Section>
@@ -695,6 +729,9 @@ export function MainPage(props: MainPageProps) {
           trigger. If you're playing an important role, try to prioritize
           roleplay over fetish content. 0 disables them.
         </BlockQuote>
+        <NoticeBox>
+          IMPORTANT: Helplessness quirks override their related helplessness prefs.
+        </NoticeBox>
         <PreferenceList
           randomizations={getRandomization(
             HelplessnessPreferences,
@@ -983,6 +1020,7 @@ export function MainPage(props: MainPageProps) {
             </Stack>
             <Stack vertical fill>
               <Stack.Item>{BFI_stages}</Stack.Item>
+              <Stack.Item>{masterFatnessPref}</Stack.Item>
               <Stack.Item>{prefPageContents}</Stack.Item>
               <Stack.Item>{helplessness_contents}</Stack.Item>
               <Stack.Item>{blueberry_contents}</Stack.Item>

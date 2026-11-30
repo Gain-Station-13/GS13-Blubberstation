@@ -40,6 +40,13 @@
 		qdel(src)
 		return
 
+	// GS13 EDIT - radfat mutation
+	if (ishuman(parent) && HAS_TRAIT(parent, TRAIT_RADRESONANCE))
+		var/mob/living/carbon/human/human_mob = parent
+		human_mob.adjust_fatness(RADIATION_IMMEDIATE_TOX_DAMAGE, FATTENING_TYPE_MUTATIONS)
+		qdel(src)
+		return
+	// GS13 END EDIT
 	ADD_TRAIT(parent, TRAIT_IRRADIATED, REF(src))
 
 	create_glow()
@@ -223,7 +230,7 @@
 
 	return COMSIG_GEIGER_COUNTER_SCAN_SUCCESSFUL
 
-/datum/component/irradiated/proc/on_healthscan(datum/source, list/render_list, advanced, mob/user, mode, tochat)
+/datum/component/irradiated/proc/on_healthscan(datum/source, list/render_list, scanpower, mob/user, mode, tochat)
 	SIGNAL_HANDLER
 
 	render_list += "<span class='alert ml-1'>"

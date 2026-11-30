@@ -8581,15 +8581,15 @@
 	dir = 8
 	},
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_x = -3;
 	pixel_y = 3
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_x = 2;
 	pixel_y = 3
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 11
 	},
 /turf/open/floor/iron/dark/diagonal,
@@ -13396,7 +13396,7 @@
 "bZk" = (
 /obj/structure/table/glass,
 /obj/item/stack/spacecash/c10,
-/obj/item/food/grown/harebell{
+/obj/item/food/grown/flower/harebell{
 	pixel_x = -3;
 	pixel_y = 3
 	},
@@ -15021,7 +15021,7 @@
 /obj/item/seeds/potato,
 /obj/item/seeds/apple,
 /obj/item/grown/corncob,
-/obj/item/food/grown/carrot,
+/obj/item/food/grown/carrotlike/carrot,
 /obj/item/food/grown/wheat,
 /obj/item/food/grown/pumpkin{
 	pixel_y = 5
@@ -19817,7 +19817,7 @@
 /obj/effect/turf_decal/trimline/red/filled/corner,
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner,
 /obj/structure/table/wood,
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
 /obj/structure/sign/poster/gato/blessthisspess/directional/west,
@@ -20186,19 +20186,19 @@
 /obj/structure/sign/plaques/kiddie/badger{
 	pixel_y = 32
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -25652,7 +25652,7 @@
 /area/station/engineering/supermatter/room/upper)
 "dQv" = (
 /obj/structure/table,
-/obj/item/food/grown/poppy{
+/obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
 /obj/effect/turf_decal/tile/green/half/contrasted,
@@ -39108,7 +39108,7 @@
 /area/station/medical/medbay/central)
 "fPj" = (
 /obj/structure/table/wood/fancy,
-/obj/item/food/grown/poppy/geranium/fraxinella,
+/obj/item/food/grown/flower/poppy/geranium/fraxinella,
 /turf/open/floor/glass/reinforced,
 /area/station/service/chapel/funeral)
 "fPp" = (
@@ -48965,7 +48965,6 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 6
 	},
-/obj/item/storage/photo_album/captain,
 /obj/item/camera,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/command/heads_quarters/captain)
@@ -49289,7 +49288,7 @@
 /turf/open/floor/engine,
 /area/station/engineering/supermatter/emitter)
 "hnZ" = (
-/obj/structure/reagent_dispensers/beerkeg,
+/obj/structure/reagent_dispensers/keg/beer,
 /obj/item/reagent_containers/cup/glass/bottle/beer{
 	pixel_y = -3;
 	pixel_x = 9
@@ -49428,7 +49427,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/structure/reagent_dispensers/beerkeg,
+/obj/structure/reagent_dispensers/keg/beer,
 /turf/open/misc/asteroid/airless,
 /area/space/nearstation)
 "hps" = (
@@ -56456,7 +56455,7 @@
 /area/station/security/armory)
 "iqZ" = (
 /obj/item/fish/pufferfish,
-/obj/item/food/grown/carrot{
+/obj/item/food/grown/carrotlike/carrot{
 	pixel_x = 7;
 	preserved_food = 1
 	},
@@ -62263,9 +62262,6 @@
 /turf/open/floor/iron/white/textured_large,
 /area/station/engineering/break_room)
 "jke" = (
-/obj/machinery/computer/upload/borg{
-	dir = 4
-	},
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -62274,6 +62270,7 @@
 	name = "Cyborg Upload Console Window";
 	req_access = list("ai_upload")
 	},
+/obj/machinery/ai_law_rack/base/core,
 /turf/open/floor/iron/dark/small,
 /area/station/ai/upload/chamber)
 "jkh" = (
@@ -63028,15 +63025,15 @@
 	dir = 9
 	},
 /obj/structure/table/glass,
-/obj/item/mmi{
+/obj/item/brain_processor/organic{
 	pixel_y = 8;
 	pixel_x = 4
 	},
-/obj/item/mmi{
+/obj/item/brain_processor/organic{
 	pixel_y = 4;
 	pixel_x = 2
 	},
-/obj/item/mmi,
+/obj/item/brain_processor/organic,
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/iron/dark/small,
 /area/station/science/robotics/augments)
@@ -68924,6 +68921,7 @@
 	},
 /obj/item/radio/intercom/directional/north,
 /obj/machinery/reagentgrinder,
+/obj/item/storage/photo_album/bar,
 /turf/open/floor/iron/dark/small,
 /area/station/service/bar/backroom)
 "kjq" = (
@@ -71610,10 +71608,10 @@
 	},
 /area/station/command)
 "kBI" = (
-/obj/item/food/grown/harebell,
-/obj/item/food/grown/harebell,
-/obj/item/food/grown/harebell,
-/obj/item/food/grown/harebell,
+/obj/item/food/grown/flower/harebell,
+/obj/item/food/grown/flower/harebell,
+/obj/item/food/grown/flower/harebell,
+/obj/item/food/grown/flower/harebell,
 /obj/structure/table/wood/fancy,
 /obj/machinery/computer/pod/old/mass_driver_controller/chapelgun{
 	pixel_y = 30
@@ -74519,7 +74517,7 @@
 /area/station/hallway/secondary/exit/departure_lounge)
 "kYF" = (
 /obj/structure/table,
-/obj/item/mmi,
+/obj/item/brain_processor/organic,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 6
 	},
@@ -76406,7 +76404,7 @@
 /area/space/nearstation)
 "lnV" = (
 /obj/item/food/grown/wheat,
-/obj/item/food/grown/watermelon,
+/obj/item/food/grown/melonlike/watermelon,
 /obj/item/food/grown/citrus/orange,
 /obj/item/food/grown/grapes,
 /obj/structure/table/glass,
@@ -81498,7 +81496,7 @@
 	dir = 4
 	},
 /obj/structure/table/wood,
-/obj/item/food/grown/harebell,
+/obj/item/food/grown/flower/harebell,
 /obj/machinery/camera/autoname/prison/directional/west,
 /turf/open/floor/iron/dark/textured,
 /area/station/security/prison)
@@ -89390,7 +89388,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/structure/scale,
+/obj/structure/scale/breaking_scale,
 /turf/open/floor/iron/white,
 /area/station/commons/fitness)
 "nqb" = (
@@ -91065,7 +91063,7 @@
 /obj/effect/turf_decal/trimline/blue/line{
 	dir = 4
 	},
-/obj/structure/scale,
+/obj/structure/scale/breaking_scale,
 /turf/open/floor/iron/white/small,
 /area/station/medical/medbay/lobby)
 "nDa" = (
@@ -91560,7 +91558,7 @@
 /obj/machinery/light/floor{
 	color = "#ffcc99"
 	},
-/mob/living/carbon/human/species/monkey/punpun,
+/mob/living/basic/mothroach/bar,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/navbeacon{
 	location = "P5-Bar";
@@ -96187,7 +96185,7 @@
 	},
 /area/station/maintenance/central)
 "ooJ" = (
-/obj/item/food/grown/harebell,
+/obj/item/food/grown/flower/harebell,
 /turf/open/misc/asteroid/airless,
 /area/space/nearstation)
 "ooN" = (
@@ -99585,11 +99583,7 @@
 /area/station/commons/fitness)
 "oOX" = (
 /obj/structure/table/reinforced/rglass,
-/obj/item/ai_module/supplied/freeform,
-/obj/item/ai_module/reset{
-	pixel_x = 2;
-	pixel_y = 3
-	},
+/obj/item/ai_module/law/supplied/freeform,
 /obj/machinery/flasher/directional/south{
 	id = "AI"
 	},
@@ -102066,7 +102060,7 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/station/security/courtroom)
 "pfH" = (
-/obj/structure/scale,
+/obj/structure/scale/breaking_scale,
 /obj/effect/turf_decal/siding/thinplating_new/light,
 /obj/effect/turf_decal/siding/thinplating_new/light{
 	dir = 1
@@ -107810,9 +107804,6 @@
 /area/station/engineering/atmos)
 "pWA" = (
 /obj/structure/table/wood/fancy/red,
-/obj/item/ai_module/reset/purge{
-	pixel_y = 11
-	},
 /obj/effect/spawner/random/aimodule/harmful,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -108581,7 +108572,7 @@
 /turf/open/floor/iron/white/diagonal,
 /area/station/cargo/breakroom)
 "qdw" = (
-/obj/item/food/grown/poppy/geranium,
+/obj/item/food/grown/flower/poppy/geranium,
 /turf/open/misc/asteroid/airless{
 	icon_state = "asteroid9"
 	},
@@ -109553,7 +109544,7 @@
 /area/station/medical/break_room)
 "qlJ" = (
 /obj/structure/table/glass,
-/obj/item/food/grown/poppy/lily,
+/obj/item/food/grown/flower/poppy/lily,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/service/hydroponics)
 "qlL" = (
@@ -115261,7 +115252,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/structure/scale,
+/obj/structure/scale/breaking_scale,
 /obj/item/radio/intercom/directional/north,
 /turf/open/floor/iron/white,
 /area/station/commons/fitness)
@@ -116614,9 +116605,6 @@
 /turf/open/floor/iron/white,
 /area/station/science/lab)
 "rop" = (
-/obj/machinery/computer/upload/ai{
-	dir = 8
-	},
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -116625,6 +116613,7 @@
 	name = "Upload Console Window";
 	req_access = list("ai_upload")
 	},
+/obj/machinery/ai_law_rack/base/core,
 /turf/open/floor/iron/dark/small,
 /area/station/ai/upload/chamber)
 "rot" = (
@@ -120336,6 +120325,7 @@
 "rQo" = (
 /obj/structure/table/reinforced/rglass,
 /obj/item/aquarium_kit,
+/obj/item/producepad,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/hallway/secondary/service)
 "rQr" = (
@@ -128510,7 +128500,7 @@
 /area/station/medical/lower)
 "ted" = (
 /obj/structure/flora/bush/flowers_pp/style_3,
-/obj/item/food/grown/poppy/lily,
+/obj/item/food/grown/flower/poppy/lily,
 /turf/open/misc/asteroid/airless{
 	icon_state = "asteroid2"
 	},
@@ -135743,8 +135733,8 @@
 /area/station/cargo/storage)
 "ufP" = (
 /obj/structure/table/wood,
-/obj/item/food/grown/poppy/lily,
-/obj/item/food/grown/poppy/geranium{
+/obj/item/food/grown/flower/poppy/lily,
+/obj/item/food/grown/flower/poppy/geranium{
 	pixel_x = 6;
 	pixel_y = 6
 	},
@@ -137544,7 +137534,6 @@
 	},
 /obj/structure/table/glass,
 /obj/item/aicard,
-/obj/item/ai_module/reset,
 /turf/open/floor/iron/dark/textured,
 /area/station/engineering/storage/tech)
 "uuH" = (
@@ -140074,15 +140063,15 @@
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner,
 /obj/structure/table/wood/fancy/royalblack,
-/obj/item/food/grown/harebell{
+/obj/item/food/grown/flower/harebell{
 	pixel_x = -3;
 	pixel_y = 3
 	},
-/obj/item/food/grown/harebell{
+/obj/item/food/grown/flower/harebell{
 	pixel_x = 6;
 	pixel_y = 6
 	},
-/obj/item/food/grown/harebell{
+/obj/item/food/grown/flower/harebell{
 	pixel_x = 3;
 	pixel_y = 3
 	},
@@ -142535,7 +142524,7 @@
 /area/station/security/brig)
 "vhe" = (
 /obj/structure/table/glass,
-/obj/item/food/grown/poppy/geranium,
+/obj/item/food/grown/flower/poppy/geranium,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/service/hydroponics)
 "vhm" = (
@@ -143027,7 +143016,7 @@
 /turf/open/floor/engine/hull/reinforced,
 /area/space/nearstation)
 "vjZ" = (
-/obj/structure/reagent_dispensers/beerkeg,
+/obj/structure/reagent_dispensers/keg/beer,
 /obj/structure/table/wood,
 /turf/open/floor/wood,
 /area/station/maintenance/port/fore)
@@ -145872,7 +145861,7 @@
 /area/station/commons/dorms/laundry)
 "vFX" = (
 /obj/structure/table/glass,
-/obj/item/food/grown/rose{
+/obj/item/food/grown/flower/rose{
 	pixel_y = 8
 	},
 /turf/open/floor/iron/dark/herringbone,
@@ -161578,6 +161567,7 @@
 	pixel_x = 4;
 	pixel_y = 0
 	},
+/obj/item/producepad,
 /turf/open/floor/stone,
 /area/station/service/hydroponics)
 "ycp" = (

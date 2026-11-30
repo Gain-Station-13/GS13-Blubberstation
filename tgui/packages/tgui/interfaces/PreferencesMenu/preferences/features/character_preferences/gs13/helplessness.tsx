@@ -47,7 +47,7 @@ export const immobile_arms: Feature<number> = {
 
 export const clothing_jumpsuit: Feature<number> = {
   name: 'Jumpsuit bursting',
-  description: 'At what weight does your jumpsuit burst? 0 disables this.',
+  description: 'At what weight does your jumpsuit burst? 0 disables this. NOTE: this setting is not an excuse to go around naked.',
   component: FeatureNumberInput,
 };
 
@@ -121,6 +121,12 @@ export const waddle: Feature<number> = {
 export const lisp: Feature<number> = {
   name: 'Lisping',
   description: 'At what weight do you start talking with a lisp? 0 disables this.',
+  component: FeatureNumberInput,
+};
+
+export const stomping: Feature<number> = {
+  name: 'Stomping',
+  description: 'At what weight do your footsteps sound like loud stomping when barefoot? 0 disables this.',
   component: FeatureNumberInput,
 };
 

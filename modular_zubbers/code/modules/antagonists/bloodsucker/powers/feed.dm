@@ -129,7 +129,7 @@
 
 	owner.balloon_alert(owner, "feeding off [feed_target]...")
 	owner.face_atom(feed_target)
-	if(!do_after(owner, get_feed_start_time(), feed_target, hidden = TRUE))
+	if(!do_after(owner, get_feed_start_time(), feed_target, show_progress = FALSE))
 		owner.balloon_alert(owner, "feed stopped")
 		target_ref = null
 		return FALSE
@@ -210,7 +210,7 @@
 	var/feed_strength_mult = 0.3
 	if(aggressive_feed)
 		feed_strength_mult = 1
-	if(bloodsuckerdatum_power?.frenzied)
+	if(bloodsuckerdatum_power?.is_frenzied())
 		feed_strength_mult *= 2
 
 	var/already_drunk = targets_and_blood[target_ref] || 0
@@ -282,7 +282,13 @@
 
 	if(feed_target.reagents && feed_target.reagents.total_volume)
 		feed_target.reagents.trans_to(owner, INGEST, 1) // Run transfer of 1 unit of reagent from them to me.
-	feed_target.blood_volume = max(0, feed_target.blood_volume - blood_eatable)
+	// GS13 EDIT START - less blood lost if ur fat
+	if (iscarbon(feed_target))
+		var/mob/living/carbon/carbon_feedee = feed_target
+		carbon_feedee.blood_volume = max(0, feed_target.blood_volume - (blood_eatable * carbon_feedee.get_bloodsuck_reduction()))
+	else
+		feed_target.blood_volume = max(0, feed_target.blood_volume - blood_eatable)
+	// GS13 EDIT END
 
 	if(owner_blood_volume > 0)
 		owner.bodytemperature = ((owner_blood_volume * owner.bodytemperature) + (blood_eatable * feed_target.bodytemperature)) / (owner_blood_volume + blood_eatable)
@@ -327,7 +333,7 @@
 		return TRUE
 	if(safe_set_target(owner.pulledby))
 		return TRUE
-	if(bloodsuckerdatum_power?.frenzied)
+	if(bloodsuckerdatum_power?.is_frenzied())
 		owner.balloon_alert(owner, "beast active! must grab someone to feed!")
 		return FALSE
 	var/mob/living/carbon/carbon = owner
@@ -413,7 +419,7 @@
 /datum/action/cooldown/bloodsucker/feed/proc/can_drink_from_mindless(mob/living/target)
 	if(!bloodsuckerdatum_power?.my_clan)
 		return TRUE
-	if(snobby_drinking_check() && !bloodsuckerdatum_power.frenzied)
+	if(snobby_drinking_check() && !bloodsuckerdatum_power.is_frenzied())
 		return FALSE
 	return TRUE
 
@@ -423,7 +429,7 @@
 /datum/action/cooldown/bloodsucker/feed/proc/get_feed_start_time()
 	var/bloodsucker_level_divider = 1.25 * (bloodsuckerdatum_power?.GetRank() || 1)
 	var/feed_time = FEED_DEFAULT_TIMER / bloodsucker_level_divider
-	if(bloodsuckerdatum_power?.frenzied)
+	if(bloodsuckerdatum_power?.is_frenzied())
 		feed_time *= 0.5
 	var/mob/living/carbon/carbon = owner
 	if(iscarbon(carbon) && carbon.handcuffed)

@@ -10,7 +10,7 @@
 	life_always()
 	var/is_head = is_head(owner.current)
 	if(!is_head && owner.current.get_organ_slot(ORGAN_SLOT_HEART) && !am_staked())
-		INVOKE_ASYNC(src, PROC_REF(life_active), is_head)
+		INVOKE_ASYNC(src, PROC_REF(life_active), is_head, seconds_per_tick)	// GS13 EDIT adds seconds_per_tick to the proc call
 
 	SEND_SIGNAL(src, COMSIG_BLOODSUCKER_ON_LIFETICK, seconds_per_tick, times_fired)
 
@@ -19,11 +19,11 @@
 		check_end_torpor()
 	if(is_head)
 		return
-	if(owner.current.stat == CONSCIOUS && !HAS_TRAIT(owner.current, TRAIT_IMMOBILIZED) && !is_in_torpor())
+	if(!IS_UNCONSCIOUS_OR_CRIT(owner.current) && !HAS_TRAIT(owner.current, TRAIT_IMMOBILIZED) && !is_in_torpor())
 		INVOKE_ASYNC(src, PROC_REF(AdjustBloodVolume), -BLOODSUCKER_PASSIVE_BLOOD_DRAIN) // -.1 currently
 
-/datum/antagonist/bloodsucker/proc/life_active()
-	if(HandleHealing())
+/datum/antagonist/bloodsucker/proc/life_active(seconds_per_tick)	// GS13 EDIT adds seconds_per_tick
+	if(HandleHealing(1, seconds_per_tick))	// GS13 EDIT adds seconds_per_tick
 		if((COOLDOWN_FINISHED(src, bloodsucker_spam_healing)) && bloodsucker_blood_volume > 0)
 			to_chat(owner.current, span_notice("The power of your blood begins knitting your wounds..."))
 			COOLDOWN_START(src, bloodsucker_spam_healing, BLOODSUCKER_SPAM_HEALING)
@@ -99,7 +99,7 @@
  */
 
 /// Constantly runs on Bloodsucker's LifeTick, and is increased by being in Torpor/Coffins
-/datum/antagonist/bloodsucker/proc/HandleHealing(mult = 1)
+/datum/antagonist/bloodsucker/proc/HandleHealing(mult = 1, seconds_per_tick)	// GS13 EDIT - adds seconds per tick
 	// Don't heal if I'm staked or on Masquerade.
 	var/actual_regen = bloodsucker_regen_rate + additional_regen
 	if(owner.current.am_staked() || (HAS_TRAIT(owner.current, TRAIT_MASQUERADE)))
@@ -119,6 +119,7 @@
 	// Checks if you're in a coffin here, additionally checks for Torpor right below it.
 	var/amInCoffin = is_valid_coffin()
 	if (blood_over_cap > 0)
+		user.adjust_fatness(seconds_per_tick, FATTENING_TYPE_FOOD)	// GS13 EDIT
 		costMult += round(blood_over_cap / 1000, 0.1) // effectively 1 (normal) + 0.1 for every 100 blood you are over cap
 	if(amInCoffin && is_in_torpor())
 		if(HAS_TRAIT(owner.current, TRAIT_MASQUERADE) && (COOLDOWN_FINISHED(src, bloodsucker_spam_healing)))
@@ -281,8 +282,8 @@
 //	handled in bloodsucker_integration.dm
 	// BLOOD_VOLUME_EXIT: [250] - Exit Frenzy (If in one) This is high because we want enough to kill the poor soul they feed off of.
 	var/datum/status_effect/frenzy/status_effect = owner.current.has_status_effect(/datum/status_effect/frenzy)
-	if(bloodsucker_blood_volume >= frenzy_exit_threshold() && frenzied && status_effect?.duration == -1)
-		status_effect.duration = world.time + 10 SECONDS
+	if(bloodsucker_blood_volume >= frenzy_exit_threshold() && status_effect?.duration == STATUS_EFFECT_PERMANENT)
+		status_effect.duration = 10 SECONDS
 		owner.current.balloon_alert(owner.current, "frenzy ends in 10 seconds!")
 	// BLOOD_VOLUME_BAD: [224] - Jitter
 	if(bloodsucker_blood_volume < BLOOD_VOLUME_BAD && prob(0.5) && !is_in_torpor() && !HAS_TRAIT(owner.current, TRAIT_MASQUERADE))
@@ -292,7 +293,7 @@
 		owner.current.set_eye_blur_if_lower((8 - 8 * (bloodsucker_blood_volume / BLOOD_VOLUME_BAD))*2 SECONDS)
 
 	// The more blood, the better the Regeneration, get too low blood, and you enter Frenzy.
-	if(bloodsucker_blood_volume < frenzy_enter_threshold() && !frenzied)
+	if(bloodsucker_blood_volume < frenzy_enter_threshold() && !status_effect && owner.current.stat != DEAD)
 		owner.current.apply_status_effect(/datum/status_effect/frenzy)
 	else if(bloodsucker_blood_volume < BLOOD_VOLUME_BAD)
 		additional_regen = 0.1
@@ -343,7 +344,7 @@
 	RegisterSignal(poor_fucker, COMSIG_MOB_TRY_SPEECH, PROC_REF(allow_head_to_talk))
 	RegisterSignal(poor_fucker, COMSIG_MOB_SAY, PROC_REF(shake_head_on_talk))
 	poor_fucker.revive()
-	poor_fucker.stat = CONSCIOUS
+	poor_fucker.stat = STABLE
 	to_chat(poor_fucker, span_warning("Your immortal [pick(list("blood", "curse"))] keeps your head alive! Though... what will you do now?"))
 	// No lungs to speak, let's make it spooky
 	poor_fucker.speech_span = SPAN_PAPYRUS
@@ -376,6 +377,9 @@
 	// If we have no body, end here.
 	if(QDELETED(owner.current) || isbrain(owner.current))
 		return
+	if(final_death_triggered)
+		return
+	final_death_triggered = TRUE
 	unregister_body_signals()
 	unregister_sol_signals()
 	free_all_ghouls()

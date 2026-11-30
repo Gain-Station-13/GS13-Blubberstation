@@ -40,6 +40,12 @@ export enum JobPriority {
   High = 3,
 }
 
+type JobPreference = {
+  job: string;
+  priority: JobPriority | null;
+  assigned_profile_slot: number | null;
+};
+
 export type Name = {
   can_randomize: BooleanLike;
   explanation: string;
@@ -80,6 +86,7 @@ export type Perk = {
 
 export type Department = {
   head?: string;
+  color?: string;
 };
 
 export type Job = {
@@ -97,6 +104,7 @@ export type Quirk = {
   value: number;
   customizable: boolean;
   customization_options?: string[];
+  overwrite_wg_prefs: boolean; //GS13 EDIT
 };
 
 // SKYRAT EDIT START
@@ -206,6 +214,7 @@ export type CharacterPreferencesData = {
   manually_rendered_features: Record<string, string>;
 
   // GS13 EDIT
+  master_wg_pref: Record<string, unknown>;
   wg_prefs: Record<string, unknown>;
   helplessness_prefs: Record<string, unknown>;
   blueberry_prefs: Record<string, unknown>;
@@ -233,6 +242,7 @@ export type PreferencesMenuData = {
   character_profiles: (string | null)[];
 
   character_preferences: CharacterPreferencesData;
+  master_erp_enabled: BooleanLike; // GS13 EDIT
 
   content_unlocked: BooleanLike;
 
@@ -245,7 +255,7 @@ export type PreferencesMenuData = {
       required_playtime: number;
     }
   >;
-  job_preferences: Record<string, JobPriority>;
+  job_preferences: JobPreference[];
 
   // SKYRAT EDIT
   job_alt_titles: Record<string, string>;
@@ -270,7 +280,6 @@ export type PreferencesMenuData = {
   selected_quirks: string[];
   selected_personalities: typePath[] | null;
   max_personalities: number;
-  mood_enabled: BooleanLike;
   species_disallowed_quirks: string[];
 
   antag_bans?: string[];
@@ -287,6 +296,7 @@ export type ServerData = {
   jobs: {
     departments: Record<string, Department>;
     jobs: Record<string, Job>;
+    jobs_sorted: string[];
   };
   names: {
     types: Record<string, Name>;

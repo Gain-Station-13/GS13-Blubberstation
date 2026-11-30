@@ -5,7 +5,6 @@
 #define TRAIT_NO_MISC "no_misc"
 #define TRAIT_NO_BELT "no_belt"
 #define TRAIT_NO_BACKPACK "no_backpack"
-#define TRAIT_NO_BUCKLE "no_buckle"
 #define TRAIT_DOCILE "docile"
 #define TRAIT_LIVESTOCK "livestock"
 #define TRAIT_NO_FAT_SLOWDOWN "no_fat_slowdown"
@@ -17,13 +16,12 @@
 #define TRAIT_VERY_LOW_FOV "fat_blocking_view_HARD"
 #define TRAIT_NEARSIGHTED	"nearsighted_from_weight"
 
-#define TRAIT_RADRESONANCE "radresonance" //FIX THIS LATER
+#define TRAIT_RADRESONANCE "radresonance"
 #define COMSIG_MICRO_PICKUP_FEET "micro_force_grabbed"			//From /datum/element/mob_holder/micro
 #define COMSIG_MOBSIZE_CHANGED "mobsize_changed"				//Adding this in so items and whatnot can check when someone changes size. -Cap'n
 
 #define TRAIT_MACROPHILE		"macrophile" //likes the big
 #define TRAIT_MICROPHILE		"microphile" //likes the small
-#define TRAIT_COLD_BLOODED		"cold_blooded"
 
 #define TRAIT_ROUNDED			"rounded"
 #define TRAIT_FATTER			"fatter"
@@ -50,6 +48,7 @@
 #define TRAIT_MILKY				"milky" //basically faster milk production
 #define TRAIT_BIOFUEL			"biofuel_processor"
 #define TRAIT_LARGE_SURFACE_AREA	"too_fat_to_slip"
+#define TRAIT_PORCINE			"porcine_aspect"
 
 #define TRAIT_DEMONIC	"demonic"
 
@@ -72,6 +71,9 @@
 #define TRAIT_HELPLESS_LISP				"lisp_helpless"
 #define TRAIT_LISP						"lisp"
 #define TRAIT_HELPLESS_NEARSIGHTED		"nearsighted_from_weight_helpless"
+#define TRAIT_STOMP						"stomping"
+#define TRAIT_HELPLESS_STOMP			"stomping_helpless"
+#define FOOTSTEP_MOB_STOMP				"mob_stomp"
 
 // GS13 positive quirks
 #define TRAIT_BLOB_BED					"blob_bed"
@@ -80,6 +82,7 @@
 #define TRAIT_SURPLUS_NUTRIENTS			"surplus_nutrients"
 #define TRAIT_NATURALLY_PADDED			"naturally_padded"
 #define TRAIT_PLEASANTLY_SOFT			"pleasant_softness"
+#define TRAIT_HARDCORE_FATTY 			"hardcore_fatty"
 
 //GS13 Port
 #define TRAIT_HEADPAT_SLUT		"headpat_slut"

@@ -1,0 +1,63 @@
+2026-11-03:
+  Swan:
+  - rscadd: Falling down a Z-level when you're fat enough now causes screen shake,
+      identical to the mini-meteor
+  - rscadd: Climbing via ladders, climbing ropes and tables is now slower the fatter
+      you are
+  - map: fixes some broken piping, lighting and abstract pizzas on box station
+2026-11-05:
+  Icepick200:
+  - rscadd: Adds a manner of bug abdomens, and two shark tails to the character creator
+  - rscadd: Added shadekin eyes and snouts to the character creator, as well as dragonfly
+      snouts
+  - rscadd: Added mermaid and orca taurs to the character creator
+  - rscadd: Added the Replica Parade Jacket to the loadout, its got no armor whatsoever
+      loser!
+  - bugfix: fixed a sprite issue on the fat drake taur where it was displaced on the
+      north facing sprite
+2026-11-11:
+  evilew:
+  - map: Expanded Xenoarch's foyer as to allow more comfortable ant farms, as well
+      as adding a few items to make that easier
+2026-11-19:
+  Icepick200:
+  - bugfix: fixed the sloog bobbers and spinda (tall) ears
+  - rscadd: Adds 4 new sets of glasses to the loadout and clothesmate, three of them
+      being transparent
+  - rscadd: Added 4 new witch hats to the loadout
+  - qol: Made it so that witch hats will hide the top of your hair when wearing them,
+      to prevent clipping.
+2026-11-21:
+  Icepick200:
+  - rscadd: Added statuettes, crafted with 2 plastic via a modeling block.
+  Swan:
+  - rscadd: Gives the AI a button which allows it to see certain weight related statistics
+      of crewmembers aboard
+2026-11-22:
+  bobatochaps:
+  - rscadd: Added the dresses from Paradise to GS13
+  - balance: Rebalanced the protean organ and vessel crates to no longer require science
+      to open them
+2026-11-25:
+  Icepick200:
+  - rscadd: Adds the Calorite Laced Mirror to the crafting menu
+  - rscadd: Added the Drone mask to the crafting menu
+  - rscadd: Added Belly Rubbing to the interactions menu
+  - rscadd: Added Belly Slapping, triggered by targeting the groin and right clicking
+      the front of a character.
+2026-11-28:
+  Phantastic-Swan:
+  - rscadd: bloodsuckers will now gain weight if they have overfed on blood
+  - rscadd: being fat makes it so you lose less blood when a vampire drinks from you
+      (the vampire still gains the same amount)
+2026-11-29:
+  Grarem:
+  - qol: Made Limb Transparency Affect More
+  Swan:
+  - rscdel: Replaced pun pun with barroach
+2026-11-30:
+  Grarem:
+  - rscadd: Near Bursting Creaks and Uncontrolled Bursting Prefs
+  - bugfix: Cryo gibbing leaving bodies behind if they were buckled
+  - bugfix: Animation issues for bursting
+  - refactor: Small refactor to bursting.dm for readability

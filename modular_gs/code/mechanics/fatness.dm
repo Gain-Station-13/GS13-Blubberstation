@@ -26,6 +26,7 @@
 
 	calculate_fatness()
 
+	SEND_SIGNAL(src, COMSIG_FATNESS_REAL_CHANGED, fatness_real)
 	return adjustment_amount
 
 /**
@@ -46,6 +47,16 @@
 
 	adjustment_amount = get_fatness_adjustment_amount(adjustment_amount, ignore_rate)
 
+	if(HAS_TRAIT(src, TRAIT_HARDCORE_FATTY) && (adjustment_amount < 0))
+		if(perma_fatness_loss_stored < -adjustment_amount)
+			adjustment_amount = adjustment_amount * 0.01 // Good luck :3
+		else
+			var/percentage_of_perma_fat_removed = (adjustment_amount / perma_fatness_loss_stored)
+			// Adding because we know that the adjustment amount is negative
+			perma_loss_time_stored += (percentage_of_perma_fat_removed * perma_loss_time_stored)
+			perma_fatness_loss_stored += adjustment_amount
+
+
 	if(fatness_perma + adjustment_amount < 0)
 		adjustment_amount = -fatness_perma
 
@@ -54,6 +65,9 @@
 	if(max_weight && !HAS_TRAIT(src, TRAIT_UNIVERSAL_GAINER))
 		fatness_perma = min(fatness_perma, (max_weight - 1))
 
+	calculate_fatness()
+
+	SEND_SIGNAL(src, COMSIG_FATNESS_PERMA_CHANGED, fatness_perma)
 	return adjustment_amount
 
 /**
@@ -134,6 +148,9 @@
 	if(!client?.prefs || !type_of_fattening)
 		return FALSE
 
+	if (!client.prefs.read_preference(/datum/preference/toggle/master_wg_pref))
+		return FALSE
+
 	if (perma && !client.prefs.read_preference(/datum/preference/toggle/weight_gain_permanent))
 		return FALSE
 
@@ -165,6 +182,9 @@
 		if(FATTENING_TYPE_MOBS)
 			return client?.prefs?.read_preference(/datum/preference/toggle/weight_gain_mobs)
 
+		if(FATTENING_TYPE_MUTATIONS)
+			return client?.prefs?.read_preference(/datum/preference/toggle/weight_gain_mutations)
+
 		if(FATTENING_TYPE_WEIGHT_LOSS)
 			return (!HAS_TRAIT(src, TRAIT_WEIGHT_LOSS_IMMUNE))
 
@@ -181,6 +201,83 @@
 	hiders_apply()
 	perma_apply()
 	xwg_resize()
+	SEND_SIGNAL(src, COMSIG_FATNESS_CHANGED, fatness)
+
+/// Handles weight gain from digesting food/stomach contents
+/mob/living/carbon/proc/handle_weight_gain()
+	calculate_fatness()
+
+	handle_fatness_speed_modifier()
+	handle_fatness()
+	handle_modular_items()
+
+	fullness_adjustment()
+	handle_helplessness()
+
+	if (handle_bursting()) //We want to skip the rest if we exploded
+		return
+
+	switch(fatness)
+		if(FATNESS_LEVEL_BLOB to INFINITY)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/blob)
+
+		if(FATNESS_LEVEL_IMMOBILE to FATNESS_LEVEL_BLOB)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/immobile)
+
+		if(FATNESS_LEVEL_BARELYMOBILE to FATNESS_LEVEL_IMMOBILE)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/barelymobile)
+
+		if(FATNESS_LEVEL_EXTREMELY_OBESE to FATNESS_LEVEL_BARELYMOBILE)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/extremelyobese)
+
+		if(FATNESS_LEVEL_MORBIDLY_OBESE to FATNESS_LEVEL_EXTREMELY_OBESE)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/morbidlyobese)
+
+		if(FATNESS_LEVEL_OBESE to FATNESS_LEVEL_MORBIDLY_OBESE)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/obese)
+
+		if(FATNESS_LEVEL_VERYFAT to FATNESS_LEVEL_OBESE)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/veryfat)
+
+		if(FATNESS_LEVEL_FATTER to FATNESS_LEVEL_VERYFAT)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/fatter)
+
+		if(FATNESS_LEVEL_FAT to FATNESS_LEVEL_FATTER)
+			throw_alert("fatness", /atom/movable/screen/alert/gs13/fat)
+
+		if(0 to FATNESS_LEVEL_FAT)
+			clear_alert("fatness")
+
+	switch(muscle)
+		if(FATNESS_LEVEL_BLOB to INFINITY)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/mountainous)
+
+		if(FATNESS_LEVEL_IMMOBILE to FATNESS_LEVEL_BLOB)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/titanic)
+
+		if(FATNESS_LEVEL_BARELYMOBILE to FATNESS_LEVEL_IMMOBILE)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/hulking)
+
+		if(FATNESS_LEVEL_EXTREMELY_OBESE to FATNESS_LEVEL_BARELYMOBILE)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/herculean)
+
+		if(FATNESS_LEVEL_MORBIDLY_OBESE to FATNESS_LEVEL_EXTREMELY_OBESE)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/beefy)
+
+		if(FATNESS_LEVEL_OBESE to FATNESS_LEVEL_MORBIDLY_OBESE)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/muscular)
+
+		if(FATNESS_LEVEL_VERYFAT to FATNESS_LEVEL_OBESE)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/athletic)
+
+		if(FATNESS_LEVEL_FATTER to FATNESS_LEVEL_VERYFAT)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/sporty)
+
+		if(FATNESS_LEVEL_FAT to FATNESS_LEVEL_FATTER)
+			throw_alert("muscle", /atom/movable/screen/alert/gs13/toned)
+
+		if(0 to FATNESS_LEVEL_FAT)
+			clear_alert("muscle")
 
 /proc/get_fatness_level_name(fatness_amount)
 	if(fatness_amount < FATNESS_LEVEL_FAT)
@@ -235,7 +332,7 @@
 	return needed_fatness
 
 /mob/living/carbon/proc/apply_fatness_damage(amount)
-	if(!client?.prefs?.read_preference(/datum/preference/toggle/weight_gain_weapons)) // If we can't fatten them through weapons, apply stamina damage
+	if(!HAS_TRAIT(src, TRAIT_UNIVERSAL_GAINER) && !client?.prefs?.read_preference(/datum/preference/toggle/weight_gain_weapons)) // If we can't fatten them through weapons, apply stamina damage
 		adjust_stamina_loss(amount)
 		return TRUE
 
@@ -247,7 +344,7 @@
 	if (isnull(client))
 		return
 
-	if (!client.prefs.read_preference(/datum/preference/toggle/weight_gain_permanent)) // If we cant apply permafat, apply regular fat
+	if(!HAS_TRAIT(src, TRAIT_HARDCORE_FATTY) && !client.prefs.read_preference(/datum/preference/toggle/weight_gain_permanent)) // If we cant apply permafat, apply regular fat
 		return apply_fatness_damage(amount)
 
 	var/fat_to_add = ((amount * CONFIG_GET(number/damage_multiplier)) * PERMA_FAT_DAMAGE_TO_FATNESS)
@@ -274,3 +371,10 @@
 		apply_perma_fatness_damage(damage)
 
 	. = ..()
+
+/mob/living/carbon/proc/get_climbing_slowdown_from_fatness()
+	var/minimum_penalty_weight = FATNESS_LEVEL_VERYFAT
+	var/maximum_penalty_weight = FATNESS_LEVEL_BLOB - minimum_penalty_weight
+	var/effective_fatness = fatness - minimum_penalty_weight // anyone that's less than very fat should be ignored
+	
+	return clamp(1 + effective_fatness / maximum_penalty_weight, 1, 2)
