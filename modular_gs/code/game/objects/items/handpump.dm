@@ -8,6 +8,10 @@
 	desc = "You use this to pump things with the power of your hands."
 	icon = 'modular_gs/icons/obj/items/devices.dmi'
 	icon_state = "handpump"
+	custom_materials = list(
+		/datum/material/iron = SMALL_MATERIAL_AMOUNT,
+		/datum/material/plastic = 3 * SMALL_MATERIAL_AMOUNT
+		)
 
 /obj/item/handpump/attack_self(mob/user, modifiers)
 	. = ..()
@@ -15,19 +19,53 @@
 	if (!iscarbon(user))
 		return
 
-	if(!isturf(user.loc))
-		balloon_alert(user, "not on a turf!")
+	if(!isopenturf(user.loc))
+		balloon_alert(user, "not on an open turf!")
+		return
 
-	var/mob/living/carbon/carbon_user = user
-	var/pressure = carbon_user.air.return_pressure()
-	while(do_after(carbon_user, calculate_pumping_slowdown(pressure) SECONDS, target = user))
+	user.visible_message(
+		span_notice("[user] plugs [src] into [user.p_themselves()] and begins pumping..."),
+		span_notice("You plug yourself into [src] and begin pumping..."))
+	pump_air(user, user)
+
+/obj/item/handpump/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if (!iscarbon(interacting_with))
+		return
+
+	if(!isopenturf(user.loc))
+		balloon_alert(user, "not on an open turf!")
+		return
+
+	user.visible_message(
+		span_warning("[user] plugs [src] into [interacting_with]..."),
+		span_notice("You plug [src] into [interacting_with]...")
+		)
+	if (do_after(user, 1.5 SECONDS))
+		user.visible_message(
+			span_warning("[user] begins pumping..."),
+			span_notice("You begin pumping...")
+		)
+		pump_air(user, interacting_with)
+
+/// handles the progress bar and pumping. User and target can be the same thing.
+/obj/item/handpump/proc/pump_air(mob/living/user, mob/living/carbon/carbon_target)
+	if (!carbon_target.client?.prefs?.read_preference(/datum/preference/toggle/inflation))
+		return
+
+	var/pressure = carbon_target.air.return_pressure()
+	icon_state = "handpump-pumping"
+	update_icon_state()
+	while(do_after(user, calculate_pumping_slowdown(pressure) SECONDS, target = user))
 		var/breath_moles = 0
-		var/datum/gas_mixture/environment = carbon_user.loc.return_air()
+		var/datum/gas_mixture/environment = carbon_target.loc.return_air()
 		if(environment)
 			breath_moles = environment.total_moles() * INHALE_PERCENTAGE
-		var/datum/gas_mixture/pumped = carbon_user.loc.remove_air(breath_moles)
-		carbon_user.air.merge(pumped)
-		pressure = carbon_user.air.return_pressure()
+		var/datum/gas_mixture/pumped = carbon_target.loc.remove_air(breath_moles)
+		carbon_target.air.merge(pumped)
+		pressure = carbon_target.air.return_pressure()
+
+	icon_state = "handpump"
+	update_icon_state()
 
 /obj/item/handpump/proc/calculate_pumping_slowdown(pressure)
 	if (pressure <= PUMP_MAX_PRESSURE)
@@ -57,3 +95,8 @@
 	M = VOLUME_PUMP_MAX_OUTPUT_PRESSURE
 	*/
 	return ((PUMP_SLOW_RANGE) * (pressure - MIN_PUMP_SLOW) / (MAX_MIN_PRESSURE_DIFF)) + MIN_PUMP_SLOW
+
+#undef MIN_PUMP_SLOW
+#undef MAX_PUMP_SLOW
+#undef PUMP_SLOW_RANGE
+#undef MAX_MIN_PRESSURE_DIFF
