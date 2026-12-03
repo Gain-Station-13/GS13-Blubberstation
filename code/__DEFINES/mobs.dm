@@ -844,7 +844,7 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 #define HANDCUFF_LAYER 5
 // BUBBER EDIT BEGIN
 #define BREASTS_FRONT_LAYER 5.1
-// #define BELLY_FRONT_LAYER 5.2	// GS13 EDIT ours is better
+#define BELLY_FRONT_LAYER 5.2
 #define PENIS_LAYER_FRONT 5.3
 #define BALLS_LAYER_FRONT 5.4
 #define VAGINA_FRONT_LAYER 5.5
@@ -861,23 +861,23 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 #define HAIR_LAYER 8
 	/// Special layer for rendering beneath hair, for special facemasks
 	#define BENEATH_HAIR_LAYER 8.1
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothing layer
 #define MODULAR_CLOTHING_LAYER 9
 /// Modular Clothes Layer
 // #define BREASTS_FRONT_LAYER		9.1
 /// Modular Clothes Layer
-#define BELLY_FRONT_LAYER		9.2
+#define MODULAR_BELLY_FRONT_LAYER		9.2
 /// Modular Clothes Layer
 #define BUTT_BEHIND_LAYER		9.3
-// GS13 END EDIT
+// GS13 EDIT END
 /// Back layer (for backpacks and equipment on your back)
 #define BACK_LAYER 10	// GS13 EDIT, original: 9
 /// Neck layer (for wearing capes and bedsheets)
 #define NECK_LAYER 11	// GS13 EDIT, original: 10
 /// Suit storage layer (tucking a gun or baton underneath your armor)
 #define SUIT_STORE_LAYER 12	// GS13 EDIT, original: 11
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothing secondary layer
 #define MODULAR_CLOTHING_SECONDARY 13
 /// Modular Clothes Butt side layer
@@ -886,7 +886,7 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 #define MODULAR_BREASTS_LAYER	13.2
 /// Modular Clothes Belly side layer
 #define MODULAR_BELLY_LAYER		13.3
-// GS13 END EDIT
+// GS13 EDIT END
 /// Belt layer
 #define BELT_LAYER 14 //Possible make this an overlay of something required to wear a belt?	// GS13 EDIT, original: 12
 /// Glasses layer
@@ -945,10 +945,10 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 	#define BODY_BEHIND_LAYER 31.2	// GS13 EDIT, original: 29.2
 	/// Mutations layer - Tk headglows, cold resistance glow, etc. Very bottom of the mob
 	#define MUTATIONS_LAYER 31.9	// GS13 EDIT, original: 29.9
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothes layer for breasts viewed from behind
 #define BREASTS_BEHIND_LAYER	32
-// GS13 END EDIT
+// GS13 EDIT END
 /// Total number of standing overlays.
 /// KEEP THIS UP-TO-DATE OR SHIT WILL BREAK.
 /// (You ONLY need to update this if you add a standing overlay, adding an integer.)
