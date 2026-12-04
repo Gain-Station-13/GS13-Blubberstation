@@ -49,6 +49,14 @@
 
 	var/datum/gas_mixture/release = air.remove(moles_to_release)
 
+	var/released_pressure = release.return_pressure()
+
+	if (released_pressure > 2 * ONE_ATMOSPHERE)
+		deflatee.newtonian_move(dir2angle(turn(deflatee.dir, 180)))
+
+	if (!isopenturf(deflatee.loc))
+		return
+
 	deflatee.loc.assume_air(release)
 
 /datum/emote/living/burp/fart //Butt burp.
