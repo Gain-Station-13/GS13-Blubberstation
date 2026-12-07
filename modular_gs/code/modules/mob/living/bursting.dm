@@ -206,7 +206,7 @@
 	if (bursting_capacity_percentage < 1)
 		return FALSE
 
-	if (HAS_TRAIT(src, BURSTING_ABOUT_TO_BURST))
+	if (HAS_TRAIT(src, BURSTING_ABOUT_TO_BURST) || HAS_TRAIT(src, TRAIT_NO_BURST))
 		return FALSE
 
 	trigger_glutton_burst(burst_type_fullness, bursting_type_pref)
@@ -261,11 +261,20 @@
  */
 /mob/living/carbon/human/proc/trigger_glutton_burst(burst_type, bursting_type_pref)
 	if (!check_prefs_in_view(/datum/preference/toggle/see_bursting, src.loc))
-		if (prob(BURSTING_FLAVOR_PROB_MIN * 100))
+		if (!prob(BURSTING_FLAVOR_PROB_MIN * 100))
+			return
+		//Use the longer message for automatic bursting, since it's the last state
+		if (client?.prefs?.read_preference(/datum/preference/toggle/glutton_uncontrolled_burst))
 			visible_message(
 				span_warning("[src] makes a loud creak as the swelling stops on the verge of bursting, they seem to be holding together for now... (People with bursting prefs disabled are in view!)"),
 				span_warning("You make a loud creak as the swelling momentarily stops as you struggle to hold together... (Someone with bursting prefs disabled is in view!)")
 			)
+			return
+		//Shorter message for the popup being blocked, since they may end up delaying it anyway
+		visible_message(
+			span_warning("[src] creaks as they get close to their limit... (People with bursting prefs disabled are in view!)"),
+			span_warning("You creak as you get close to your limit... (Pop-up delayed, people with bursting prefs disabled are in view!)")
+		)
 		return
 
 	//Self removing trait that is both the delay and block for the popup
