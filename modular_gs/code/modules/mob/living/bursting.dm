@@ -267,7 +267,7 @@
 		if (client?.prefs?.read_preference(/datum/preference/toggle/glutton_uncontrolled_burst))
 			visible_message(
 				span_warning("[src] makes a loud creak as the swelling stops on the verge of bursting, they seem to be holding together for now... (People with bursting prefs disabled are in view!)"),
-				span_warning("You make a loud creak as the swelling momentarily stops as you struggle to hold together... (Someone with bursting prefs disabled is in view!)")
+				span_warning("You make a loud creak as the swelling momentarily stops. You struggle to hold together... (Someone with bursting prefs disabled is in view! You will burst immediately if they change it!)")
 			)
 			return
 		//Shorter message for the popup being blocked, since they may end up delaying it anyway
@@ -332,7 +332,7 @@
 	if (!check_prefs_in_view(/datum/preference/toggle/see_bursting, src.loc))
 		visible_message(
 			span_warning("[src] makes a loud creak as the swelling stops on the verge of bursting, they seem to be holding together for now... (People with bursting prefs disabled are in view!)"),
-			span_warning("You make a loud creak as the swelling momentarily stops as you struggle to hold together... (Someone with bursting prefs disabled is in view!)")
+			span_warning("You make a loud creak as the swelling momentarily stops. You struggle to hold together... (Someone with bursting prefs disabled is in view!)")
 		)
 		playsound(src.loc, BURSTING_CRESCENDO_DELAY, BURSTING_SOUND_VOLUME, 1, 1, 1.2, ignore_walls = FALSE, volume_preference = /datum/preference/numeric/volume/sound_bursting)
 		addtimer(CALLBACK(src, PROC_REF(burst_glutton)), 8.4 SECONDS) //Delay for the duration of the sound
