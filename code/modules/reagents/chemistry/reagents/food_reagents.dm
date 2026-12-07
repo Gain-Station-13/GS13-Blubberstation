@@ -282,13 +282,13 @@
 /* GS13 EDIT START
 	var/delayed_satiety_drain = 2 * CLOTHING_NUTRITION_GAIN
 
- /datum/reagent/consumable/nutriment/cloth_fibers/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
+/datum/reagent/consumable/nutriment/cloth_fibers/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
 	. = ..()
 	if(affected_mob.satiety < MAX_SATIETY)
 		affected_mob.adjust_nutrition(CLOTHING_NUTRITION_GAIN)
 		delayed_satiety_drain += CLOTHING_NUTRITION_GAIN
 
- /datum/reagent/consumable/nutriment/cloth_fibers/on_mob_delete(mob/living/carbon/affected_mob)
+/datum/reagent/consumable/nutriment/cloth_fibers/on_mob_delete(mob/living/carbon/affected_mob)
 	. = ..()
 	if(!iscarbon(affected_mob))
 		return
