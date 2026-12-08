@@ -39,22 +39,24 @@
 		to_chat(feeder, span_warning("[feedee] needs [feedee.p_their()] gut exposed for that!"))
 		return COMPONENT_CANCEL_ATTACK_CHAIN
 
-	to_chat(feeder, span_notice("You line the [parent] up with [feedee]'s gut, ready to push it deep into [feedee.p_their()] gut!"))
-	if(do_after(feeder, eat_time, feedee))
-		var/obj/item/used_item = parent
-		feeder.visible_message(
-			span_notice("[feeder] shoves the last of the [parent] into [feedee]'s gut with a satisfying jiggle, the food sinking into [feedee.p_their()] body."),
-			span_notice("You shove the last of the [parent] into [feedee]'s gut with a satisfying jiggle, feeling it sink into [feedee.p_their()] body."),
-		)
-		take_whole(feedee, feeder)
-		playsound(feedee, pick(BURSTING_FAT_SLOSH_SOUNDS), BURSTING_SOUND_VOLUME, 1, 1, 1.2, ignore_walls = FALSE, volume_preference = /datum/preference/numeric/volume/sound_digestive)
-		// do the fancy attack animation, cus we're like jamming it in there type shit.
-		if(istype(used_item))
-			feeder.do_attack_animation(feedee, used_item = used_item)
-		else
-			feeder.do_attack_animation(feedee, ATTACK_EFFECT_PUNCH)
+	to_chat(feeder, span_notice("You line the [parent] up with [feedee]'s gut, ready to push it deep!"))
+	INVOKE_ASYNC(src, PROC_REF(jelly_force_insert_after), feedee, feeder, parent)
 
 	return COMPONENT_CANCEL_ATTACK_CHAIN
+
+/datum/component/edible/proc/jelly_force_insert_after(mob/living/feedee, mob/living/feeder, obj/item/used_item)
+	if(!do_after(feeder, eat_time, feedee))
+		return
+
+	feeder.visible_message(
+		span_notice("[feeder] shoves the last of the [used_item] into [feedee]'s gut with a satisfying jiggle, the food sinking into [feedee.p_their()] body."),
+		span_notice("You shove the last of the [used_item] into [feedee]'s gut with a satisfying jiggle, feeling it sink into [feedee.p_their()] body."),
+	)
+	// do the fancy attack animation, cus we're like jamming it in there type shit.
+	feeder.do_attack_animation(feedee, used_item = used_item)
+
+	playsound(feedee, pick(BURSTING_FAT_SLOSH_SOUNDS), BURSTING_SOUND_VOLUME, 1, 1, 1.2, ignore_walls = FALSE, volume_preference = /datum/preference/numeric/volume/sound_digestive)
+	take_whole(feedee, feeder)
 
 /// Like TakeBite, but eats all of the food at once.
 /datum/component/edible/proc/take_whole(mob/living/feedee, mob/living/feeder)
