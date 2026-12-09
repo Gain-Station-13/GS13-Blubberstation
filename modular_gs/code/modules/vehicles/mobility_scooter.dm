@@ -31,9 +31,9 @@
 	name = "pamphlet - \'GATO Free Autonomous Transportation Service\'"
 	desc = "A pamphlet advertising GATO's mobility scooter program, probably found inside one of said mobility scooters."
 	default_raw_text = "Greetings, dear employee! Please feel free to peruse this scooter, access of which falls under our Free Autonomous Transportation Service (offer of which may also include proto-bluespace belts and mobility exoskeletons).<br>\
-	GATO embraces the breadth of mobility that our employees have, and as such have implemented a program to benefit those most at need of assistance!<br>\
+	GATO embraces the breadth of mobility that our employees have, and we know you just need the right encouragement to make positive changes!<br>\
 	Please help yourself to the scooter that you found this in. Feel the weight slide right off of your shoulders!<br>\
-	With this state of the art scooter, nothing will stop you!"
+	Also take note of the attached basket that you can use to store your belongings. Moving around has never been so stylish, or convenient!"
 
 // /obj/vehicle/ridden/scooter/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 // 	. = ..()
