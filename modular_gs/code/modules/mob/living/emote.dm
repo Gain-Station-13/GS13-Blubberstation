@@ -6,7 +6,7 @@
 
 /datum/emote/living/gurgle/proc/get_sound_gs13()
 	return pick('modular_gs/sound/voice/gurgle1.ogg', 'modular_gs/sound/voice/gurgle2.ogg',
-				'modular_gs/sound/voice/gurgle3.ogg') // Lets get any of the gurgle sounds we have set.
+				'modular_gs/sound/voice/gurgle3.ogg', 'modular_gs/sound/voice/gurgle4.ogg',) // Lets get any of the gurgle sounds we have set.
 
 /datum/emote/living/gurgle/run_emote(mob/living/user, params)
 	. = ..()
@@ -71,7 +71,9 @@
 				'modular_gs/sound/voice/belch5.ogg', 'modular_gs/sound/voice/belch6.ogg',
 				'modular_gs/sound/voice/belch7.ogg', 'modular_gs/sound/voice/belch8.ogg',
 				'modular_gs/sound/voice/belch9.ogg', 'modular_gs/sound/voice/belch10.ogg',
-				'modular_gs/sound/voice/belch11.ogg')
+				'modular_gs/sound/voice/belch11.ogg', 'modular_gs/sound/voice/belch12.ogg',
+				'modular_gs/sound/voice/belch13.ogg', 'modular_gs/sound/voice/belch14.ogg',
+				'modular_gs/sound/voice/belch15.ogg', 'modular_gs/sound/voice/belch16.ogg')
 
 /datum/emote/living/burp/fart/brap
 	key = "brap"
