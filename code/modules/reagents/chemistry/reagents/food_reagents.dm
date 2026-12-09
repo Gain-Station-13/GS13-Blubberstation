@@ -279,6 +279,7 @@
 	brute_heal = 0
 	burn_heal = 0
 	///Amount of satiety that will be drained when the cloth_fibers is fully metabolized
+/* GS13 EDIT START
 	var/delayed_satiety_drain = 2 * CLOTHING_NUTRITION_GAIN
 
 /datum/reagent/consumable/nutriment/cloth_fibers/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
@@ -294,7 +295,7 @@
 
 	var/mob/living/carbon/carbon_mob = affected_mob
 	carbon_mob.adjust_nutrition(-delayed_satiety_drain)
-
+GS13 EDIT END */
 /datum/reagent/consumable/nutriment/mineral
 	name = "Mineral Slurry"
 	description = "Minerals pounded into a paste, nutritious only if you too are made of rocks."
@@ -1417,3 +1418,21 @@
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
 	randomized_spawns = REAGENT_SPAWN_ALL_RANDOM_SPAWNS
 	default_container = /obj/item/reagent_containers/condiment/pack/beef_flavour
+
+/datum/reagent/consumable/guidoferrun
+	name = "Guidoferrunitian Glycetamine"
+	description = "A thick, sitcky, metalic substance, somehow capable of thickening one's skin for a short period of time."
+	color = "#4e6b8f"
+	taste_description = "sticky metallic paste"
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	randomized_spawns = REAGENT_SPAWN_ALL_RANDOM_SPAWNS
+
+/datum/reagent/consumable/guidoferrun/on_mob_metabolize(mob/living/carbon/human/affected_mob)
+	. = ..()
+	MODIFY_PHYSIOLOGY(affected_mob, BRUTE, 0.95)
+	MODIFY_PHYSIOLOGY(affected_mob, BURN, 0.95)
+
+/datum/reagent/consumable/guidoferrun/on_mob_end_metabolize(mob/living/carbon/human/affected_mob)
+	. = ..()
+	MODIFY_PHYSIOLOGY(affected_mob, BRUTE, (100/95))
+	MODIFY_PHYSIOLOGY(affected_mob, BURN, (100/95))

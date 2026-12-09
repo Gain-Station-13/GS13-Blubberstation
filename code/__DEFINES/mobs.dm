@@ -29,30 +29,11 @@
 /// Determines the rate at which humans lose blood when they have the blood deficiency quirk. The default is BLOOD_REGEN_FACTOR + BLOOD_DEFICIENCY_MODIFIER.
 #define BLOOD_DEFICIENCY_MODIFIER 0.025
 
+/// Determines how high saline can bring up your blood volume
+#define SALINE_DILUTION_CAP BLOOD_VOLUME_NORMAL
+
 /// Temperature at which blood loss and regen stops. [/mob/living/carbon/human/proc/handle_blood]
 #define BLOOD_STOP_TEMP 225
-
-// Bloodtype defines
-#define BLOOD_TYPE_A_MINUS "A-"
-#define BLOOD_TYPE_A_PLUS "A+"
-#define BLOOD_TYPE_B_MINUS "B-"
-#define BLOOD_TYPE_B_PLUS "B+"
-#define BLOOD_TYPE_AB_MINUS "AB-"
-#define BLOOD_TYPE_AB_PLUS "AB+"
-#define BLOOD_TYPE_O_MINUS "O-"
-#define BLOOD_TYPE_O_PLUS "O+"
-#define BLOOD_TYPE_UNIVERSAL "U"
-#define BLOOD_TYPE_LIZARD "L"
-#define BLOOD_TYPE_VAMPIRE "V"
-#define BLOOD_TYPE_ANIMAL "Y-"
-#define BLOOD_TYPE_ETHEREAL "LE"
-#define BLOOD_TYPE_TOX "TOX"
-#define BLOOD_TYPE_OIL "Oil"
-#define BLOOD_TYPE_MEAT "MT-"
-#define BLOOD_TYPE_CLOWN "C"
-#define BLOOD_TYPE_XENO "X*"
-#define BLOOD_TYPE_H2O "H2O"
-#define BLOOD_TYPE_SNAIL "S"
 
 // Blood exposure behavior flag defines
 /// Add our DNA to turfs/mobs/items, does not correlate with adding decals/overlays
@@ -152,10 +133,6 @@
 	"skeletal", \
 )
 
-//Lung respiration type flags
-#define RESPIRATION_OXYGEN (1 << 0)
-#define RESPIRATION_N2 (1 << 1)
-#define RESPIRATION_PLASMA (1 << 2)
 #define DEFAULT_BODYPART_ICON_ORGANIC 'icons/mob/human/bodyparts_greyscale.dmi'
 
 //Bodytype defines for surgery, and other misc things.
@@ -403,6 +380,9 @@
 #define CRYSTALIZE_STAGE_ENCROACHING 300 //In switches
 #define CRYSTALIZE_STAGE_SMALL 600 //Because they're not static
 
+///Max growth for a xeno larva to evolve into a regular xeno. This is used as % based.
+#define XENOMORPH_MAX_GROWTH 100
+
 //Slime evolution threshold. Controls how fast slimes can split/grow
 #define SLIME_EVOLUTION_THRESHOLD 10
 
@@ -471,6 +451,8 @@
 #define SLIPPERY_WHEN_LYING_DOWN (1<<6)
 ///Like sliding, but it's short, it doesn't knockdown, it doesn't stun, it just staggers a bit.
 #define WEAK_SLIDE (1<<7)
+/// You can even slip if you're experiencing nograv or flying
+#define SLIP_IN_NOGRAV (1<<8)
 
 #define MAX_CHICKENS 50
 
@@ -861,11 +843,11 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 /// Handcuff layer (when your hands are cuffed)
 #define HANDCUFF_LAYER 5
 // BUBBER EDIT BEGIN
-#define PENIS_LAYER_FRONT 5.1
-#define BREASTS_FRONT_LAYER 5.2
-// #define BELLY_FRONT_LAYER 5.3	// GS13 EDIT ours is better
-#define VAGINA_FRONT_LAYER 5.4
-#define BALLS_LAYER_FRONT 5.5
+#define BREASTS_FRONT_LAYER 5.1
+#define BELLY_FRONT_LAYER 5.2
+#define PENIS_LAYER_FRONT 5.3
+#define BALLS_LAYER_FRONT 5.4
+#define VAGINA_FRONT_LAYER 5.5
 // BUBBER EDIT END
 	/// Hair that layers out above clothing, including hats (high ponytails and such)
 	#define OUTER_HAIR_LAYER 5.9
@@ -879,23 +861,23 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 #define HAIR_LAYER 8
 	/// Special layer for rendering beneath hair, for special facemasks
 	#define BENEATH_HAIR_LAYER 8.1
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothing layer
 #define MODULAR_CLOTHING_LAYER 9
 /// Modular Clothes Layer
 // #define BREASTS_FRONT_LAYER		9.1
 /// Modular Clothes Layer
-#define BELLY_FRONT_LAYER		9.2
+#define MODULAR_BELLY_FRONT_LAYER		9.2
 /// Modular Clothes Layer
 #define BUTT_BEHIND_LAYER		9.3
-// GS13 END EDIT
+// GS13 EDIT END
 /// Back layer (for backpacks and equipment on your back)
 #define BACK_LAYER 10	// GS13 EDIT, original: 9
 /// Neck layer (for wearing capes and bedsheets)
 #define NECK_LAYER 11	// GS13 EDIT, original: 10
 /// Suit storage layer (tucking a gun or baton underneath your armor)
 #define SUIT_STORE_LAYER 12	// GS13 EDIT, original: 11
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothing secondary layer
 #define MODULAR_CLOTHING_SECONDARY 13
 /// Modular Clothes Butt side layer
@@ -904,7 +886,7 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 #define MODULAR_BREASTS_LAYER	13.2
 /// Modular Clothes Belly side layer
 #define MODULAR_BELLY_LAYER		13.3
-// GS13 END EDIT
+// GS13 EDIT END
 /// Belt layer
 #define BELT_LAYER 14 //Possible make this an overlay of something required to wear a belt?	// GS13 EDIT, original: 12
 /// Glasses layer
@@ -963,10 +945,10 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 	#define BODY_BEHIND_LAYER 31.2	// GS13 EDIT, original: 29.2
 	/// Mutations layer - Tk headglows, cold resistance glow, etc. Very bottom of the mob
 	#define MUTATIONS_LAYER 31.9	// GS13 EDIT, original: 29.9
-// GS13 EDIT
+// GS13 EDIT START
 /// Modular clothes layer for breasts viewed from behind
 #define BREASTS_BEHIND_LAYER	32
-// GS13 END EDIT
+// GS13 EDIT END
 /// Total number of standing overlays.
 /// KEEP THIS UP-TO-DATE OR SHIT WILL BREAK.
 /// (You ONLY need to update this if you add a standing overlay, adding an integer.)
@@ -1187,6 +1169,8 @@ GLOBAL_ALIST_INIT(human_heights_to_offsets, alist(
 /// Distance which you can see someone's ID card
 /// Short enough that you can inspect over tables (bartender checking age)
 #define ID_EXAMINE_DISTANCE 3
+/// Distance which you can get the href to remove embeds or similar from someone
+#define CARBON_EXAMINE_EMBEDDING_MAX_DIST 4
 
 GLOBAL_LIST_INIT(regal_rat_minion_commands, list(
 	/datum/pet_command/idle,

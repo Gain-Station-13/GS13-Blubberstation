@@ -24905,7 +24905,7 @@
 	pixel_x = 8;
 	pixel_y = 9
 	},
-/obj/item/mmi{
+/obj/item/brain_processor/organic{
 	pixel_x = -1;
 	pixel_y = 5
 	},
@@ -31020,7 +31020,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/processing)
 "jPK" = (
-/mob/living/carbon/human/species/monkey/punpun,
+/mob/living/basic/mothroach/bar,
 /obj/structure/cable,
 /obj/machinery/holopad,
 /turf/open/floor/iron/dark/small,
@@ -31397,9 +31397,9 @@
 "jXr" = (
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/stripes/line,
-/obj/item/mmi,
-/obj/item/mmi,
-/obj/item/mmi,
+/obj/item/brain_processor/organic,
+/obj/item/brain_processor/organic,
+/obj/item/brain_processor/organic,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark,
 /area/station/science/robotics/lab)
@@ -38899,7 +38899,7 @@
 "mmO" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/structure/table/wood/fancy/orange,
-/obj/item/metal_food/mburger_calorite{
+/obj/item/metal_food/burger_calorite{
 	pixel_x = 0;
 	pixel_y = 4
 	},
@@ -40753,6 +40753,7 @@
 /turf/open/floor/wood/large,
 /area/station/service/library)
 "naB" = (
+/obj/item/producepad,
 /turf/open/openspace,
 /area/station/service/kitchen)
 "naC" = (
@@ -67447,6 +67448,7 @@
 	pixel_x = 6;
 	pixel_y = 5
 	},
+/obj/item/producepad,
 /turf/open/floor/iron/white/side{
 	dir = 4
 	},
