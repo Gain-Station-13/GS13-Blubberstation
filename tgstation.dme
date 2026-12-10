@@ -7439,6 +7439,7 @@
 #include "modular_gs\code\datums\quirks\positive\genetic_mutation.dm"
 #include "modular_gs\code\datums\quirks\positive\pleasant_softness.dm"
 #include "modular_gs\code\datums\quirks\positive\positive_quirks.dm"
+#include "modular_gs\code\datums\sprite_accessories\hair.dm"
 #include "modular_gs\code\datums\status_effects\fatstun.dm"
 #include "modular_gs\code\datums\storage\subtypes\bags.dm"
 #include "modular_gs\code\datums\weather\weather_types\radiation_storm.dm"

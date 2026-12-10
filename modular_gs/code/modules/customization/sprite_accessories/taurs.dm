@@ -1,3 +1,5 @@
+// CHOMPSTATION TAURS
+
 /datum/sprite_accessory/taur/sloog
 	name = "Sloog (Taur)"
 	icon_state = "sloog"
@@ -34,6 +36,26 @@
 	icon = 'modular_gs/icons/customization/taur.dmi'
 	taur_mode = STYLE_TAUR_HOOF
 	can_lay_down = FALSE
+
+/datum/sprite_accessory/taur/felinefat
+	name = "Feline, Fat"
+	icon_state = "felinefat"
+	icon = 'modular_gs/icons/customization/taur.dmi'
+	taur_mode = STYLE_TAUR_PAW
+	can_lay_down = TRUE
+	laydown_offset = -3
+
+/datum/sprite_accessory/taur/fatdeer
+	name = "Deer, Fat"
+	icon_state = "fatdeer"
+	icon = 'modular_gs/icons/customization/taur.dmi'
+	taur_mode = STYLE_TAUR_HOOF
+	alt_taur_mode = STYLE_TAUR_PAW
+	organ_type = /obj/item/organ/taur_body/horselike/deer
+	can_lay_down = TRUE
+	laydown_offset = -6
+
+// NOVASTATION TAURS
 
 /datum/sprite_accessory/taur/mermaid
 	name = "Mermaid"
