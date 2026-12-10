@@ -38995,13 +38995,16 @@
 /obj/machinery/computer/camera_advanced/xenobio{
 	dir = 4
 	},
-/obj/machinery/button/door/directional/south,
 /obj/structure/sign/warning/cold_temp/directional/south,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 4
 	},
 /obj/effect/turf_decal/siding/purple{
 	dir = 4
+	},
+/obj/machinery/button/door/directional/west{
+	id = "xenobio_killroom";
+	name = "Kill Room Shutters"
 	},
 /turf/open/floor/iron,
 /area/station/science/xenobiology)
@@ -76240,7 +76243,7 @@
 /area/station/security/detectives_office)
 "xJL" = (
 /obj/machinery/door/poddoor/shutters{
-	id = "improvkillroom"
+	id = "xenobio_killroom"
 	},
 /turf/open/floor/plating,
 /area/station/science/xenobiology)
