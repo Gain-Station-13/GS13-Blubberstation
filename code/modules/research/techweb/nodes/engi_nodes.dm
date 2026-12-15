@@ -192,6 +192,7 @@
 		/datum/design/board/shuttle/shuttle_docker,
 		/datum/design/shuttle_rods,
 		/datum/design/shuttle_remote,
+		/datum/design/board/snow_taxi,	// GS13 EDIT: adds snow taxi control console
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_1_POINTS)
 	announce_channels = list(RADIO_CHANNEL_ENGINEERING, RADIO_CHANNEL_SCIENCE, RADIO_CHANNEL_SUPPLY)

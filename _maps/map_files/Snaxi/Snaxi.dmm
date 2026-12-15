@@ -48392,10 +48392,9 @@
 "pbQ" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable,
-/obj/machinery/vending/dinnerware{
-	contraband = list(/obj/item/kitchen/rollingpin=2,/obj/item/kitchen/knife/butcher=2,/obj/item/reagent_containers/condiment/flour=4)
-	},
 /obj/effect/turf_decal/siding/white,
+/obj/machinery/processor,
+/obj/structure/table,
 /turf/open/floor/iron/white/textured_large,
 /area/station/service/kitchen)
 "pcf" = (
@@ -62188,8 +62187,10 @@
 /turf/open/misc/asteroid/snow/snaxi,
 /area/station/maintenance/solars/port/fore)
 "twW" = (
-/obj/machinery/processor,
 /obj/machinery/airalarm/directional/east,
+/obj/machinery/vending/dinnerware{
+	contraband = list(/obj/item/kitchen/rollingpin=2,/obj/item/kitchen/knife/butcher=2,/obj/item/reagent_containers/condiment/flour=4)
+	},
 /turf/open/floor/iron/freezer,
 /area/station/service/kitchen/coldroom)
 "txc" = (
