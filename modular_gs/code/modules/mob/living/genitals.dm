@@ -11,8 +11,10 @@
 
 /obj/item/organ/genital/belly/update_size_from_weight(size_change)
 	if (owner.inflation_stage > size_change)
-		simple_change_sprite(/datum/sprite_accessory/genital/belly/round)
-		genital_type = /datum/sprite_accessory/genital/belly/round::icon_state
+		var/belly_name = owner.client.prefs.read_preference(/datum/preference/choiced/inflated_belly_sprite)
+		var/datum/sprite_accessory/genital/belly/belly_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BELLY][belly_name]
+		simple_change_sprite(belly_type.type)
+		genital_type = belly_type.icon_state
 	else
 		var/belly_name = owner.client.prefs.read_preference(/datum/preference/choiced/genital/belly)
 		var/datum/sprite_accessory/genital/belly/belly_type = SSaccessories.sprite_accessories["belly"][belly_name]

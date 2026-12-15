@@ -2,10 +2,12 @@ import {
   CheckboxInput,
   FeatureNumberInput,
   type FeatureToggle,
+  type FeatureChoiced,
   type FeatureNumeric,
   type Feature,
   FeatureSliderInput
 } from '../../base';
+import { FeatureDropdownInput } from '../../dropdowns';
 
 // #region weight gain types
 
@@ -142,6 +144,13 @@ export const inflation: FeatureToggle = {
   category: 'WG Sources',
   component: CheckboxInput,
 };
+
+export const inflated_belly_sprite: FeatureChoiced = {
+    name: 'Inflated belly sprite',
+  description: 'Select the belly sprite you want used when inflated enough.',
+  category: 'WG Sources',
+  component: FeatureDropdownInput,
+}
 
 export const inflation_size_scaling: FeatureToggle = {
   name: 'Scale sprite size with inflation',
