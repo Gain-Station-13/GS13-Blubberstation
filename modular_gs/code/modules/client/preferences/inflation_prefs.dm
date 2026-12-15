@@ -1,5 +1,5 @@
 /datum/preference/toggle/inflation
-	category = BLUEBERRY_PREFERENCES
+	category = INFLATION_PREFERENCES
 	savefile_identifier = PREFERENCE_CHARACTER
 	savefile_key = "inflation"
 	default_value = FALSE

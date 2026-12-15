@@ -544,6 +544,9 @@ export function MainPage(props: MainPageProps) {
   const HelplessnessPreferences = {
     ...data.character_preferences.helplessness_prefs,
   };
+  const InflationPreferences = {
+    ...data.character_preferences.inflation_prefs,
+  };
   const BlueberryPreferences = {
     ...data.character_preferences.blueberry_prefs,
   };
@@ -569,11 +572,14 @@ export function MainPage(props: MainPageProps) {
   const [currentPrefPage, setCurrentPrefPage] = useState(PrefPage.CharBasics);
 
   let prefPageContents;
-  let masterFatnessPref; // GS13 EDIT
-  let BFI_stages; // GS13 EDIT
-  let helplessness_contents; // GS13 EDIT
-  let blueberry_contents; // GS13 EDIT
-  let bursting_contents //GS13 EDIT
+  // GS13 EDIT START
+  let masterFatnessPref;
+  let BFI_stages;
+  let helplessness_contents;
+  let inflation_contents;
+  let blueberry_contents;
+  let bursting_contents;
+  // GS13 EDIT END
   switch (currentPrefPage) {
     case PrefPage.CharBasics:
       prefPageContents = (
@@ -739,6 +745,25 @@ export function MainPage(props: MainPageProps) {
             randomBodyEnabled,
           )}
           preferences={HelplessnessPreferences}
+          maxHeight="auto"
+        />
+        </Section>
+      );
+      inflation_contents = (
+        <Section>
+        <b>Inflation preferences</b>
+        <Divider />
+        <BlockQuote>
+          These preferences will allow you to customize whether and how
+          inflation mechanics will affect you.
+        </BlockQuote>
+        <PreferenceList
+          randomizations={getRandomization(
+            InflationPreferences,
+            serverData,
+            randomBodyEnabled,
+          )}
+          preferences={InflationPreferences}
           maxHeight="auto"
         />
         </Section>
@@ -1023,6 +1048,7 @@ export function MainPage(props: MainPageProps) {
               <Stack.Item>{masterFatnessPref}</Stack.Item>
               <Stack.Item>{prefPageContents}</Stack.Item>
               <Stack.Item>{helplessness_contents}</Stack.Item>
+              <Stack.Item>{inflation_contents}</Stack.Item>
               <Stack.Item>{blueberry_contents}</Stack.Item>
               <Stack.Item>{bursting_contents}</Stack.Item>
               {/* GS13 END EDIT */}
