@@ -89,7 +89,22 @@
 	icon = 'modular_gs/icons/customization/hair.dmi'
 	icon_state = "hair_researcher"
 
+/datum/sprite_accessory/hair/researcheralt
+	name = "Researcher Curls (Alt)"
+	icon = 'modular_gs/icons/customization/hair.dmi'
+	icon_state = "hair_researcheralt"
+
 /datum/sprite_accessory/hair/messythorns
 	icon = 'modular_gs/icons/customization/hair.dmi'
 	name = "Thorny Long"
 	icon_state = "hair_thorns"
+
+/datum/sprite_accessory/hair/messythornsalt
+	icon = 'modular_gs/icons/customization/hair.dmi'
+	name = "Thorny Long (Alt)"
+	icon_state = "hair_thornsalt"
+
+/datum/sprite_accessory/hair/dreadtailalt
+	icon = 'modular_gs/icons/customization/hair.dmi'
+	name = "Dreadtail (Alt)"
+	icon_state = "hair_dreadtailalt"

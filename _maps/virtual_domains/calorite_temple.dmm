@@ -2200,7 +2200,7 @@
 /obj/effect/turf_decal/siding/wideplating_new/terracotta{
 	dir = 4
 	},
-/obj/item/metal_food/mburger_calorite,
+/obj/item/metal_food/burger_calorite,
 /obj/structure/window/calorite/spawner/directional/south,
 /obj/structure/window/calorite/spawner/directional/west,
 /obj/structure/table/wood/fancy/orange,

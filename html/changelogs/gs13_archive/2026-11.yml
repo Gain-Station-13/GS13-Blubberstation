@@ -55,3 +55,9 @@
   - qol: Made Limb Transparency Affect More
   Swan:
   - rscdel: Replaced pun pun with barroach
+2026-11-30:
+  Grarem:
+  - rscadd: Near Bursting Creaks and Uncontrolled Bursting Prefs
+  - bugfix: Cryo gibbing leaving bodies behind if they were buckled
+  - bugfix: Animation issues for bursting
+  - refactor: Small refactor to bursting.dm for readability

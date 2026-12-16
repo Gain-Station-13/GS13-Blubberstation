@@ -981,11 +981,15 @@ GLOBAL_LIST_INIT(common_loot, list( //common: basic items
 		/obj/item/reagent_containers/heroinbrick = 1,
 		/obj/item/reagent_containers/hashbrick = 1
 	) = 50,
-	//GS13 EDIT MAINT - LOOT
+	//GS13 EDIT  START - MAINT LOOT
 	list(
-		/obj/item/trash/fatoray_scrap1 = 1,
-		/obj/item/trash/fatoray_scrap2 = 1,
-	) = 500,
+		/obj/item/trash/fatoray_scrap1 = 2,
+		/obj/item/trash/fatoray_scrap2 = 2,
+		/obj/item/metal_food/fries = 1,
+		/obj/item/metal_food/ram = 1,
+		/obj/item/metal_food/burger_calorite = 1,
+		/obj/item/metal_food/burger = 1,
+	) = 200,
 	//GS13 EDIT END
 	/obj/item/rack_parts = 75
 ))
