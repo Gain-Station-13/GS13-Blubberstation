@@ -1,7 +1,6 @@
 /obj/item/hand_item/kisser/inflation
 	name = "puff kiss"
 	desc = "I want you all to know, everyone and anyone, to seal it with a kiss."	// idfk what to put here
-	/// The kind of projectile this version of the kiss blower fires
 	kiss_type = /obj/projectile/kiss/inflation
 
 /obj/projectile/kiss/inflation

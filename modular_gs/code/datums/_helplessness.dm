@@ -53,7 +53,8 @@ GLOBAL_LIST_EMPTY_TYPED(helplessness_mechanics, /datum/helplessness)
 	/// "weight" because we convert inflation stage to approx bfi value
 	var/inflation_weight = get_inflation_weight(fatty)
 
-	if (forced_weight && (effective_fatness >= forced_weight || inflation_weight >= forced_weight))	// the inflation one should never happen. but.
+	var/over_forced_weight = (effective_fatness >= forced_weight) || (inflation_weight >= forced_weight) // the inflation one should never happen. but.
+	if (forced_weight && over_forced_weight)
 		var/area/current_area = get_area(fatty)
 		if (!is_type_in_list(current_area, SIZE_WHITELISTED_AREAS))
 			return apply_helplessness(fatty, trigger_weight, effective_fatness)
