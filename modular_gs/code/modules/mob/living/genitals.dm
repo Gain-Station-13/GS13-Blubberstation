@@ -12,19 +12,16 @@
 /obj/item/organ/genital/belly/update_size_from_weight(size_change)
 	if (owner.inflation_stage > size_change)
 		var/belly_name = owner.client.prefs.read_preference(/datum/preference/choiced/inflated_belly_sprite)
-		var/datum/sprite_accessory/genital/belly/belly_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BELLY][belly_name]
+		var/datum/sprite_accessory/genital/belly_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BELLY][belly_name]
 		simple_change_sprite(belly_type.type)
 		genital_type = belly_type.icon_state
 	else
 		var/belly_name = owner.client.prefs.read_preference(/datum/preference/choiced/genital/belly)
-		var/datum/sprite_accessory/genital/belly/belly_type = SSaccessories.sprite_accessories["belly"][belly_name]
+		var/datum/sprite_accessory/genital/belly/belly_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BELLY][belly_name]
 		simple_change_sprite(belly_type)
 		genital_type = belly_type.icon_state
-	var/desired_size = set_genital_size + size_change + owner.inflation_stage
-	if (max_genital_size > 0 && desired_size >= max_genital_size)
-		set_size(max_genital_size)
-	else
-		set_size(desired_size)
+	
+	..()
 
 /obj/item/organ/genital/belly/set_size(size)
 	var/old_size = genital_size
@@ -44,6 +41,34 @@
 	return ..()
 
 // The Tig Bitties.
+/obj/item/organ/genital/breasts/update_size_from_weight(size_change)
+	if (owner.inflation_stage > size_change)
+		var/breasts_name = owner.client.prefs.read_preference(/datum/preference/choiced/inflated_breasts_sprite)
+		var/datum/sprite_accessory/genital/breasts_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BREASTS][breasts_name]
+		simple_change_sprite(breasts_type.type)
+		genital_type = breasts_type.icon_state
+	else
+		var/breasts_name = owner.client.prefs.read_preference(/datum/preference/choiced/genital/breasts)
+		var/datum/sprite_accessory/genital/breasts_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BREASTS][breasts_name]
+		simple_change_sprite(breasts_type)
+		genital_type = breasts_type.icon_state
+	
+	..()
+
+/obj/item/organ/genital/butt/update_size_from_weight(size_change)
+	if (owner.inflation_stage > size_change)
+		var/butt_name = owner.client.prefs.read_preference(/datum/preference/choiced/inflated_butt_sprite)
+		var/datum/sprite_accessory/genital/butt_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BUTT][butt_name]
+		simple_change_sprite(butt_type.type)
+		genital_type = butt_type.icon_state
+	else
+		var/butt_name = owner.client.prefs.read_preference(/datum/preference/choiced/genital/butt)
+		var/datum/sprite_accessory/genital/butt_type = SSaccessories.sprite_accessories[ORGAN_SLOT_BUTT][butt_name]
+		simple_change_sprite(butt_type)
+		genital_type = butt_type.icon_state
+	
+	..()
+
 /obj/item/organ/genital/breasts/set_size(size)
 	genital_size = max(size, set_genital_size)
 	genital_size = min(genital_size, max_genital_size, MAX_BREASTS_SIZE)

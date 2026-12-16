@@ -152,6 +152,20 @@ export const inflated_belly_sprite: FeatureChoiced = {
   component: FeatureDropdownInput,
 }
 
+export const inflated_breasts_sprite: FeatureChoiced = {
+    name: 'Inflated breasts sprite',
+  description: 'Select the breasts sprite you want used when inflated enough.',
+  category: 'WG Sources',
+  component: FeatureDropdownInput,
+}
+
+export const inflated_butt_sprite: FeatureChoiced = {
+    name: 'Inflated butt sprite',
+  description: 'Select the butt sprite you want used when inflated enough.',
+  category: 'WG Sources',
+  component: FeatureDropdownInput,
+}
+
 export const inflation_size_scaling: FeatureToggle = {
   name: 'Scale sprite size with inflation',
   category: 'Size',
