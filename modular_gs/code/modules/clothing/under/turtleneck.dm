@@ -14,6 +14,7 @@
 	armor_type = /datum/armor/clothing_under
 	greyscale_config = /datum/greyscale_config/turtleneck
 	greyscale_config_worn = /datum/greyscale_config/turtleneck/worn
+	greyscale_config_worn_teshari = /datum/greyscale_config/turtleneck/worn/teshari
 	greyscale_config_worn_digi = /datum/greyscale_config/turtleneck/worn/digi
 	greyscale_config_worn_taur_snake = /datum/greyscale_config/turtleneck/worn/taur_snake
 
@@ -29,6 +30,10 @@
 /datum/greyscale_config/turtleneck/worn/digi
 	name = "Turtleneck Shirt (Worn)(Digi)"
 	icon_file = 'modular_gs/icons/mob/modclothes/turtleneck_digi.dmi'
+
+/datum/greyscale_config/turtleneck/worn/teshari
+	name = "Turtleneck Shirt (Worn)(Teshari)"
+	icon_file = 'modular_gs/icons/mob/modclothes/turtleneck_teshari.dmi'
 
 /datum/greyscale_config/turtleneck/worn/taur_snake
 	name = "Turtleneck Shirt (Worn)(Taur)(Snake)"
