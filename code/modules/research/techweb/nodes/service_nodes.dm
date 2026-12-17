@@ -178,6 +178,7 @@
 		/datum/design/fishing_rod_basic,
 		/datum/design/fish_case,
 		/datum/design/aquarium_kit,
+		/datum/design/handpump,	// GS13 EDIT adds handpump. Hey, it's a hand pump for a bike, it is used by fishermen amiright?
 	)
 
 /datum/techweb_node/fishing_equip_adv
