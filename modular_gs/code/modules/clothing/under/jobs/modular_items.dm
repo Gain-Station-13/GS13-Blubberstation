@@ -80,7 +80,7 @@
 	// Add it to a list of found genitals
 	// Get the sprite name of the sprites needed and compare it to the ones recorded
 	// If they are different, record the sprites and build_modular to TRUE to signal that new sprites are needed
-	
+
 	var/obj/item/organ/genital/belly/belly = user_mob.get_organ_slot(ORGAN_SLOT_BELLY)
 	if (!isnull(belly))
 		genitals_list += list(belly)
@@ -88,7 +88,7 @@
 		if (modular_belly != mod_belly_rec)
 			mod_belly_rec = modular_belly
 			build_modular = TRUE
-	
+
 	var/obj/item/organ/genital/butt/butt = user_mob.get_organ_slot(ORGAN_SLOT_BUTT)
 	if (!isnull(butt))
 		genitals_list += list(butt)
@@ -142,18 +142,18 @@
 	mod_overlays -= mod_overlays
 
 /**
- * Applies the given modular icon state onto the mob and adds it to the list of tracked 
+ * Applies the given modular icon state onto the mob and adds it to the list of tracked
  * modular overlays. Don't override this, and if you ever have to, may god have you in his care.
  * If you have to override this, may god have you in his care.
- * 
+ *
  * `user` - `/mob/living/carbon` onto which the overlay is applied. Will runtime for non carbons.
- * 
- * `icon_state` - the name of the icon state you want to apply. Icon file used is 
+ *
+ * `icon_state` - the name of the icon state you want to apply. Icon file used is
  * `modular_icon_location`, and if the icon state doesn't exist there, simply
  * displays nothing
- * 
+ *
  * `modular_layer` - layer onto which the icon is applied
- * 
+ *
  * `sprite_color` - color which is applied onto the icon
  */
 /obj/item/proc/add_modular_overlay(mob/living/carbon/user, modular_icon, modular_layer, sprite_color)
@@ -171,15 +171,15 @@
  * Function to handle adding all modular overlays for the given layer. Meant to handle calling `add_modular_overlay`,
  * by setting up the color, icon state names and all the other shit required by more specialized (multi color)
  * modular items. Ideally override this rather than `add_modular_overlay`
- * 
+ *
  * `user` - `/mob/living/carbon` onto which the overlay is applied. Will runtime for non carbons.
- * 
- * `icon_state` - the name of the icon state you want to apply. Icon file used is 
+ *
+ * `icon_state` - the name of the icon state you want to apply. Icon file used is
  * `modular_icon_location`, and if the icon state doesn't exist there, simply
  * displays nothing
- * 
+ *
  * `modular_layer` - layer onto which the icon is applied
- * 
+ *
  * `sprite_color` - color which is applied onto the icon
  */
 /obj/item/proc/add_modular_overlays(mob/living/carbon/user, modular_icon, modular_layer, sprite_color, organ_slot)
@@ -193,25 +193,62 @@
 /obj/item/proc/get_belly_size(obj/item/organ/genital/belly)
 	var/size = belly.genital_size
 	var/shape = "soft"
-	if(belly.owner.fullness <= FULLNESS_LEVEL_BLOATED)
-		switch(belly.genital_type)
-			if("belly")
-				shape = "soft"
-			if("round")
-				shape = "round"
+	var/stuffed_modifier = 0
+
+	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/normal_gs))
+		shape = "soft"
+	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/round))
+		shape = "round"
+	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
+		shape = "teshbelly"
 	else
-		shape = "stuffed"
-		var/stuffed_modifier = 0
-		switch(belly.owner.fullness)
-			if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
-				stuffed_modifier = 0
-			if(FULLNESS_LEVEL_BEEG to FULLNESS_LEVEL_NOMOREPLZ) // Take the stuffed sprite of size + 1
-				stuffed_modifier = 1
-			if(FULLNESS_LEVEL_NOMOREPLZ to INFINITY)// Take the stuffed sprite of size + 2
-				stuffed_modifier = 2
-		size = size + stuffed_modifier
-		
+		shape = "soft"
+
+	switch(belly.owner.fullness)
+		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
+			stuffed_modifier = 0
+		if(FULLNESS_LEVEL_BEEG to FULLNESS_LEVEL_NOMOREPLZ) // Take the stuffed sprite of size + 1
+			stuffed_modifier = 1
+		if(FULLNESS_LEVEL_NOMOREPLZ to INFINITY)// Take the stuffed sprite of size + 2
+			stuffed_modifier = 2
+	size = size + stuffed_modifier
+
 	size = min(size, 9)
+
+	return "[shape]_[size]"
+
+// Here's how we select different variations of butts, digigrade is possible now!!
+/obj/item/proc/get_butt_size(obj/item/organ/genital/butt)
+	var/size = butt.genital_size
+	var/shape = "pair"
+
+	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/pair_gs))
+		shape = "butt"
+	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/butt_teshari))
+		shape = "teshbutt"
+	else
+		shape = "butt"
+
+	size = min(size, 10)
+
+	return "[shape]_[size]"
+
+// Scientists discover the breasts
+/obj/item/proc/get_breast_size(obj/item/organ/genital/breasts)
+	var/size = breasts.genital_size
+	var/shape = "breasts"
+
+	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/pair))
+		shape = "breasts"
+	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
+		shape = "teshbreasts"
+	else
+		shape = "breasts"
+
+	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
+		size = min(size, 15)
+	else
+		size = min(size, 19)
 
 	return "[shape]_[size]"
 
@@ -221,7 +258,7 @@
 
 //General function to get the appropriate shape and size for the butt
 /obj/item/proc/get_modular_butt(obj/item/organ/genital/butt)
-	return "butt_[(butt.genital_size <= 10 ) ? "[butt.genital_size]" : "10"][get_butt_alt()]"
+	return get_butt_size(butt)
 
 //General function to get the alternate variants for butt sprites, used for digitigrade characters
 /obj/item/proc/get_butt_alt()
@@ -229,24 +266,10 @@
 
 //General function to get the appropriate size for the breasts
 /obj/item/proc/get_modular_breasts(obj/item/organ/genital/tits)
-	var/size
-	if(tits.genital_size <= 15)
-		size = tits.genital_size
-	else
-		switch(tits.genital_size)
-			if(16)
-				size = "huge"
-			if(17)
-				size = "massive"
-			if(18)
-				size = "giga"
-			if(19)
-				size = "impossible"
-	return "breasts_[size][get_breasts_alt()]"
+	return get_breast_size(tits)
 
 //Placeholder function for alternate variants of the breasts
 /obj/item/proc/get_breasts_alt()
-	return ""
 
 //The modular grey jumpsuit. The foundation of modular items and our holy grail
 /obj/item/clothing/under/color/grey
@@ -254,6 +277,7 @@
 	modular_icon_location = 'modular_gs/icons/mob/modclothes/modular_grey.dmi'	//Location of the sprites, to make it modular
 	desc = "A tasteful grey jumpsuit that reminds you of the good old days."
 	armor_type = /datum/armor/clothing_under
+	worn_icon_teshari = 'modular_gs/icons/mob/modclothes/grey_base_tesh.dmi'
 
 //Overload of the alt belly sprites function, for adjusteable clothing
 /obj/item/clothing/under/get_belly_alt()
