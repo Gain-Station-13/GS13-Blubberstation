@@ -266,19 +266,6 @@
 
 //General function to get the appropriate size for the breasts
 /obj/item/proc/get_modular_breasts(obj/item/organ/genital/tits)
-	var/size = tits.genital_size
-	if(tits.genital_size <= 15)
-		size = tits.genital_size
-	else
-		switch(tits.genital_size)
-			if(16)
-				size = "huge"
-			if(17)
-				size = "massive"
-			if(18)
-				size = "giga"
-			if(19)
-				size = "impossible"
 	return get_breast_size(tits)
 
 //Placeholder function for alternate variants of the breasts
