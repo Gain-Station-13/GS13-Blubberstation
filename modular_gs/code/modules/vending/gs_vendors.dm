@@ -59,9 +59,6 @@
 				/obj/item/reagent_containers/cup/bigbottle/starkist = 6,
 				/obj/item/reagent_containers/cup/bigbottle/cola = 6,
 				/obj/item/reagent_containers/cup/bigbottle/spaceup = 6,
-				/obj/item/reagent_containers/cup/glass/bottle/orangejuice = 10,
-	            ///obj/item/reagent_containers/cup/glass/bottle/pineapplejuice = 10,
-	            ///obj/item/reagent_containers/cup/glass/bottle/strawberryjuice = 10,
 				)
 	contraband = list(
 				/obj/item/organ/ears/cat = 2,
@@ -114,7 +111,7 @@
 				/obj/item/gun/energy/fatoray/stunning = 99,
 				/obj/item/gun/energy/fatoray/stunning/antag = 99,
 				//FOOD & CONSUMABLES
-				/obj/item/metal_food/mburger_calorite = 99,
+				/obj/item/metal_food/burger_calorite = 99,
 				/obj/item/food/burger/greaseburger = 99,
 				/obj/item/slimepotion/weightratepotions = 99,
 				/obj/item/stack/sheet/mineral/calorite/ten = 99,

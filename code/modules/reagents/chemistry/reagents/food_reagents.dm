@@ -279,6 +279,7 @@
 	brute_heal = 0
 	burn_heal = 0
 	///Amount of satiety that will be drained when the cloth_fibers is fully metabolized
+/* GS13 EDIT START
 	var/delayed_satiety_drain = 2 * CLOTHING_NUTRITION_GAIN
 
 /datum/reagent/consumable/nutriment/cloth_fibers/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, metabolization_ratio)
@@ -294,7 +295,7 @@
 
 	var/mob/living/carbon/carbon_mob = affected_mob
 	carbon_mob.adjust_nutrition(-delayed_satiety_drain)
-
+GS13 EDIT END */
 /datum/reagent/consumable/nutriment/mineral
 	name = "Mineral Slurry"
 	description = "Minerals pounded into a paste, nutritious only if you too are made of rocks."

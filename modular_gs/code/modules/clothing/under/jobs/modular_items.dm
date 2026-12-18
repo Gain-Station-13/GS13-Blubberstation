@@ -119,7 +119,7 @@
 			continue
 		if(istype(genital, /obj/item/organ/genital/belly))
 			add_modular_overlays(user, mod_belly_rec, MODULAR_BELLY_LAYER, greyscale_colors, ORGAN_SLOT_BELLY)
-			add_modular_overlays(user, "[mod_belly_rec]_SOUTH", BELLY_FRONT_LAYER, greyscale_colors, ORGAN_SLOT_BELLY)
+			add_modular_overlays(user, "[mod_belly_rec]_SOUTH", MODULAR_BELLY_FRONT_LAYER, greyscale_colors, ORGAN_SLOT_BELLY)
 			continue
 		if(istype(genital, /obj/item/organ/genital/butt))
 			add_modular_overlays(user, mod_butt_rec, MODULAR_BUTT_LAYER, greyscale_colors, ORGAN_SLOT_BUTT)
