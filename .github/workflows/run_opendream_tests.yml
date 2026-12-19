@@ -1,0 +1,94 @@
+name: Run OpenDream Integration Tests
+
+on:
+  workflow_call:
+    inputs:
+      map:
+        required: true
+        type: string
+      map_config:
+        required: false
+        type: string
+
+jobs:
+  run_opendream_tests:
+    name: Run OpenDream Tests (${{ inputs.map }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: ./.github/actions/setup_bun
+      - name: Restore Bootstrap cache
+        uses: actions/cache@v6
+        with:
+          path: tools/bootstrap/.cache
+          key: ${{ runner.os }}-bootstrap-${{ hashFiles('/tools/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-bootstrap-
+      - name: Restore Cutter cache
+        uses: actions/cache@v6
+        with:
+          path: tools/icon_cutter/cache
+          key: ${{ runner.os }}-cutter-${{ hashFiles('dependencies.sh') }}
+      - name: Restore 64-bit rust-g cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/rust_g_opendream
+          key: ${{ runner.os }}-rust-g-opendream-${{ hashFiles('dependencies.sh') }}
+      - name: Setup OpenDream
+        uses: ./.github/actions/setup_opendream
+        with:
+          server: true
+      - name: Setup database
+        env:
+          MYSQL_CONFIG_FILE: tools/ci/mysql_config.cnf
+        run: |
+          sudo systemctl start mysql
+          mysql --defaults-extra-file=${{ env.MYSQL_CONFIG_FILE }} -e 'CREATE DATABASE tg_ci;'
+          mysql --defaults-extra-file=${{ env.MYSQL_CONFIG_FILE }} tg_ci < SQL/tgstation_schema.sql
+          mysql --defaults-extra-file=${{ env.MYSQL_CONFIG_FILE }} -e 'CREATE DATABASE tg_ci_prefixed;'
+          mysql --defaults-extra-file=${{ env.MYSQL_CONFIG_FILE }} tg_ci_prefixed < SQL/tgstation_schema_prefixed.sql
+          echo "Sucessful MySQL Database Setup"
+      - name: Install 64-bit rust-g
+        run: |
+          bash tools/ci/install_rust_g_opendream.sh
+      - name: Build icons, behavior trees and TGUI
+        run: |
+          tools/build/build.sh --ci icon-cutter behavior-tree-compiler tg-font tgui
+      - name: Compile with OpenDream
+        run: |
+          DMCompiler tgstation.dme --suppress-unimplemented --define=CBT --define=CIBUILDING
+      - name: Run Tests
+        id: run_tests
+        run: |
+          bash tools/ci/run_server_opendream.sh "${{ inputs.map }}" "${{ inputs.map_config }}"
+      - name: On test fail, write a step summary
+        if: always() && steps.run_tests.outcome == 'failure'
+        run: |
+          if [ ! -f data/unit_tests.json ]; then
+            echo "# Test failures" >> $GITHUB_STEP_SUMMARY
+            echo "The server stopped before it wrote data/unit_tests.json." >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+
+          # Get a JSON array of failed unit tests
+          FAILED_UNIT_TESTS=$(jq 'to_entries | map(.value | select(.status == 1))' data/unit_tests.json)
+
+          FAIL_COUNT=$(echo $FAILED_UNIT_TESTS | jq 'length')
+
+          echo "# Test failures" >> $GITHUB_STEP_SUMMARY
+          echo "$FAIL_COUNT tests failed." >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          for i in $( seq $FAIL_COUNT ); do
+            CURRENT_FAIL=$(echo $FAILED_UNIT_TESTS | jq --arg i $i '.[($i | tonumber) - 1]')
+
+            TEST=$(echo $CURRENT_FAIL | jq --raw-output '.name')
+
+            echo "### $TEST" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo $CURRENT_FAIL | jq --raw-output '.message' >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+          done

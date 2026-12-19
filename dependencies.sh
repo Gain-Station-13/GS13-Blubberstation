@@ -34,3 +34,9 @@ export CUTTER_REPO=spacestation13/hypnagogic
 #hypnagogic git tag
 export CUTTER_VERSION=v5.0.1
 
+#OpenDream repo
+export OPENDREAM_REPO="Arturlang/OpenDream"
+
+#OpenDream git tag
+export OPENDREAM_VERSION=good-2026-12-18-3
+
