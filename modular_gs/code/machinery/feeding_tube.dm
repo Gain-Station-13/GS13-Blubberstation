@@ -32,6 +32,8 @@
 		return
 	if(usr.incapacitated)
 		return
+	if(mask_blocks_user(usr))
+		return
 	if(reagent_container || our_blender)
 		if(attachment)
 			visible_message(span_warning("[attachment?.attached_to] is detached from [src]."))
@@ -69,7 +71,7 @@
 
 	var/atom/attached_to = attachment.attached_to
 
-	if(!(get_dist(src, attached_to) <= 1 && isturf(attached_to.loc)))
+	if(!is_attached_in_range())
 		visible_message(span_warning("[attached_to] is detached from [src]."))
 		detach_iv()
 		return PROCESS_KILL
