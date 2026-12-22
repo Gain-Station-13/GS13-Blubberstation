@@ -7553,6 +7553,7 @@
 #include "modular_gs\code\modules\clothing\masks\fat_mask.dm"
 #include "modular_gs\code\modules\clothing\suits\jacket.dm"
 #include "modular_gs\code\modules\clothing\under\bunny_suit.dm"
+#include "modular_gs\code\modules\clothing\suits\taur_blanket.dm"
 #include "modular_gs\code\modules\clothing\under\button_up.dm"
 #include "modular_gs\code\modules\clothing\under\dual_tone_jumpsuit.dm"
 #include "modular_gs\code\modules\clothing\under\skirt_dress.dm"
