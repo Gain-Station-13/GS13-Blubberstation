@@ -7,6 +7,6 @@
 # 500.1337: runtimestation
 # 516.1638: runtimestation;516
 # Lowest supported version
-# GS13 edit: we have too many types and vars and static vars, so anything below 516.1692 is out
-516.1691: runtimestation
+# GS13 edit: we have too many types and vars and static vars, so anything below 516.1693 is out
+516.1693: runtimestation
 # GS13 END EDIT
