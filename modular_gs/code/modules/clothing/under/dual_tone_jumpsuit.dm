@@ -62,8 +62,6 @@
 		shape = "smoothnoarms"
 	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
 		shape = "teshbelly"
-	else
-		shape = "soft"
 
 	switch(G.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
@@ -82,12 +80,8 @@
 	var/size = butt.genital_size
 	var/shape = "butt"
 
-	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/pair_gs))
-		shape = "butt"
 	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/butt_teshari))
 		shape = "teshbutt"
-	else
-		shape = "butt"
 
 	size = min(size, 10)
 
@@ -97,12 +91,8 @@
 	var/size = breasts.genital_size
 	var/shape = "breasts"
 
-	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/pair))
-		shape = "breasts"
 	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
 		shape = "teshbreasts"
-	else
-		shape = "breasts"
 
 	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
 		size = min(size, 15)

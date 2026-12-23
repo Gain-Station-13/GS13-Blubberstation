@@ -195,14 +195,10 @@
 	var/shape = "soft"
 	var/stuffed_modifier = 0
 
-	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/normal_gs))
-		shape = "soft"
 	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/round))
 		shape = "round"
 	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
 		shape = "teshbelly"
-	else
-		shape = "soft"
 
 	switch(belly.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
@@ -218,32 +214,24 @@
 	return "[shape]_[size]"
 
 // Here's how we select different variations of butts, digigrade is possible now!!
-/obj/item/proc/get_butt_size(obj/item/organ/genital/butt)
+/obj/item/proc/get_modular_butt(obj/item/organ/genital/butt)
 	var/size = butt.genital_size
-	var/shape = "pair"
+	var/shape = "butt"
 
-	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/pair_gs))
-		shape = "butt"
 	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/butt_teshari))
 		shape = "teshbutt"
-	else
-		shape = "butt"
 
 	size = min(size, 10)
 
 	return "[shape]_[size]"
 
 // Scientists discover the breasts
-/obj/item/proc/get_breast_size(obj/item/organ/genital/breasts)
+/obj/item/proc/get_modular_breasts(obj/item/organ/genital/breasts)
 	var/size = breasts.genital_size
 	var/shape = "breasts"
 
-	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/pair))
-		shape = "breasts"
 	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
 		shape = "teshbreasts"
-	else
-		shape = "breasts"
 
 	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
 		size = min(size, 15)
@@ -256,17 +244,9 @@
 /obj/item/proc/get_belly_alt()
 	return ""
 
-//General function to get the appropriate shape and size for the butt
-/obj/item/proc/get_modular_butt(obj/item/organ/genital/butt)
-	return get_butt_size(butt)
-
 //General function to get the alternate variants for butt sprites, used for digitigrade characters
 /obj/item/proc/get_butt_alt()
 	return "[(supports_variations_flags == CLOTHING_DIGITIGRADE_VARIATION) ? "_l" : ""]"
-
-//General function to get the appropriate size for the breasts
-/obj/item/proc/get_modular_breasts(obj/item/organ/genital/tits)
-	return get_breast_size(tits)
 
 //Placeholder function for alternate variants of the breasts
 /obj/item/proc/get_breasts_alt()
