@@ -21,6 +21,12 @@
 				/obj/item/clothing/glasses/regular/transparent = 3,
 				/obj/item/clothing/glasses/regular/circle/transparent= 3,
 				/obj/item/clothing/glasses/regular/thin/transparent = 3,
+				),
+			),
+		list(
+			"name" = "Suits & Skirts",
+			"icon" = "vest",
+			"products" = list(
 				/obj/item/clothing/suit/taur_blanket = 5,
 				),
 			),
