@@ -76,7 +76,7 @@
 
 	return "[shape]_[size]"
 
-/obj/item/clothing/under/dual_tone/get_butt_size(obj/item/organ/genital/butt)
+/obj/item/clothing/under/dual_tone/get_modular_butt(obj/item/organ/genital/butt)
 	var/size = butt.genital_size
 	var/shape = "butt"
 
@@ -87,7 +87,7 @@
 
 	return "[shape]_[size]"
 
-/obj/item/clothing/under/dual_tone/get_breast_size(obj/item/organ/genital/breasts)
+/obj/item/clothing/under/dual_tone/get_modular_breasts(obj/item/organ/genital/breasts)
 	var/size = breasts.genital_size
 	var/shape = "breasts"
 
