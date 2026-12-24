@@ -14,6 +14,7 @@
 	armor_type = /datum/armor/clothing_under
 	greyscale_config = /datum/greyscale_config/dual_tone_suit
 	greyscale_config_worn = /datum/greyscale_config/dual_tone_suit/worn
+	greyscale_config_worn_teshari = /datum/greyscale_config/dual_tone_suit/worn/teshari
 	greyscale_config_worn_digi = /datum/greyscale_config/dual_tone_suit/worn/digi
 	greyscale_config_worn_taur_snake = /datum/greyscale_config/dual_tone_suit/worn/taur_snake
 
@@ -27,6 +28,10 @@
 /datum/greyscale_config/dual_tone_suit/worn
 	name = "Dual Tone Suit (Worn)"
 	icon_file = 'modular_gs/icons/mob/modclothes/dual_tone_suit_worn.dmi'
+
+/datum/greyscale_config/dual_tone_suit/worn/teshari
+	name = "Dual Tone Suit (Worn)(Teshari)"
+	icon_file = 'modular_gs/icons/mob/modclothes/dual_tone_suit_teshari.dmi'
 
 /datum/greyscale_config/dual_tone_suit/worn/digi
 	name = "Dual Tone Suit (Worn)(Digi)"
@@ -50,6 +55,14 @@
 	var/size = G.genital_size
 	var/shape = "soft"
 	var/stuffed_modifier = 0
+
+	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/round))
+		shape = "round"
+	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/smooth_noarms))
+		shape = "smoothnoarms"
+	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
+		shape = "teshbelly"
+
 	switch(G.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
 			stuffed_modifier = 0
@@ -60,5 +73,30 @@
 	size = size + stuffed_modifier
 
 	size = min(size, 9)
+
+	return "[shape]_[size]"
+
+/obj/item/clothing/under/dual_tone/get_modular_butt(obj/item/organ/genital/butt)
+	var/size = butt.genital_size
+	var/shape = "butt"
+
+	if(istype(butt.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/butt/butt_teshari))
+		shape = "teshbutt"
+
+	size = min(size, 10)
+
+	return "[shape]_[size]"
+
+/obj/item/clothing/under/dual_tone/get_modular_breasts(obj/item/organ/genital/breasts)
+	var/size = breasts.genital_size
+	var/shape = "breasts"
+
+	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
+		shape = "teshbreasts"
+
+	if(istype(breasts.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/breasts/alt_GS13/teshari))
+		size = min(size, 15)
+	else
+		size = min(size, 19)
 
 	return "[shape]_[size]"
