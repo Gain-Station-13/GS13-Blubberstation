@@ -60,10 +60,7 @@
 	name = "Locking Feeding Mask"
 	desc = "A mask that locks around the wearer's head and keeps them from disconnecting themselves from feeding tubes."
 	build_type = PROTOLATHE
-	materials = list(
-		/datum/material/iron = SHEET_MATERIAL_AMOUNT,
-		/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 2,
-		)
+	materials = /obj/item/clothing/mask/feeding_mask::custom_materials
 	construction_time = 75
 	build_path = /obj/item/clothing/mask/feeding_mask
 	category = list(RND_CATEGORY_EQUIPMENT + RND_SUBCATEGORY_EQUIPMENT_MEDICAL)

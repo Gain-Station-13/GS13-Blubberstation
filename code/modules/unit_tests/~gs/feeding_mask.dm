@@ -1,12 +1,8 @@
-/// Base type for the feeding mask tests
 /datum/unit_test/feeding_mask
 	abstract_type = /datum/unit_test/feeding_mask
-	/// Whoever has the mask on
 	var/mob/living/carbon/human/consistent/wearer
-	/// The mask they're wearing
 	var/obj/item/clothing/mask/feeding_mask/mask
 
-/// Spawns the wearer and puts the mask on them
 /datum/unit_test/feeding_mask/proc/setup_wearer()
 	wearer = allocate(__IMPLIED_TYPE__, run_loc_floor_bottom_left)
 	mask = allocate(__IMPLIED_TYPE__)
@@ -17,12 +13,10 @@
 /datum/unit_test/feeding_mask/proc/connect(obj/machinery/iv_drip/machine)
 	machine.attachment = new /datum/iv_drip_attachment(machine, wearer)
 
-/// Makes the wearer walk a few steps
 /datum/unit_test/feeding_mask/proc/walk_wearer(direction, steps)
 	for(var/i in 1 to steps)
 		wearer.Move(get_step(wearer, direction), direction)
 
-/// Whether the hose between the machine and the wearer can be seen
 /datum/unit_test/feeding_mask/proc/hose_visible(obj/machinery/iv_drip/machine)
 	for(var/obj/effect/ebeam/segment in range(machine.tube_range, machine))
 		if(segment.owner?.origin == machine && segment.owner.target == wearer)
@@ -226,10 +220,9 @@
 	tube.process(1)
 	TEST_ASSERT_NULL(tube.attachment, "Dragging the feeding tube away without the mask did not disconnect the wearer")
 
-/// Base type for the tests that need more than one floor
+/// Same thing but with stairs
 /datum/unit_test/feeding_mask/floors
 	abstract_type = /datum/unit_test/feeding_mask/floors
-	/// Bottom and top floor
 	var/static/list/datum/space_level/floors
 	/// Space areas have no gravity, so we need our own
 	var/static/area/floors_area

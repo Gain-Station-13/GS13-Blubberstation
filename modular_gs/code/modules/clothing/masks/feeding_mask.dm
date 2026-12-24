@@ -1,5 +1,5 @@
 /// Handcuffs for your mouth. You have to resist out of it, anyone else can just take it off.
-/// Locking you to feeding tubes is handled in feeding_tube_lock.dm
+/// Locking you to feeding tubes is handled in feeding_tube.dm
 /obj/item/clothing/mask/feeding_mask
 	name = "locking feeding mask"
 	desc = "A heavy rubber mask with a hose fitting and a set of straps that lock behind the head. Any feeding tube plugged into it stays plugged in until somebody else decides you've had enough."
@@ -12,7 +12,10 @@
 	flags_cover = MASKCOVERSMOUTH
 	w_class = WEIGHT_CLASS_SMALL
 	breakouttime = 1 MINUTES
-	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT, /datum/material/plastic = SHEET_MATERIAL_AMOUNT * 2)
+	custom_materials = list(
+		/datum/material/iron = SHEET_MATERIAL_AMOUNT,
+		/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 2,
+	)
 	custom_price = PAYCHECK_CREW * 2
 
 /obj/item/clothing/mask/feeding_mask/Initialize(mapload)
@@ -24,7 +27,7 @@
 	. += span_notice("Use it on someone while not in combat mode to strap it onto their face.")
 	. += span_notice("The wearer can't take it off without resisting, nor disconnect themselves from feeding tubes.")
 
-/// TRUE if user is the one wearing it, and tells them so
+/// Also tells the user it's locked if they're the one wearing it
 /obj/item/clothing/mask/feeding_mask/proc/locked_for(mob/user)
 	if(user?.get_item_by_slot(ITEM_SLOT_MASK) != src)
 		return FALSE
@@ -50,7 +53,7 @@
 
 	target.visible_message(
 		span_danger("[user] is trying to strap [src] onto [target == user ? "[user.p_their()] own" : "[target]'s"] face!"),
-		span_userdanger("[target == user ? "You start" : "[user] is trying to"] strap [src] onto your face!"),
+		span_userdanger("[target == user ? "You start" : "[user] is trying"] to strap [src] onto your face!"),
 	)
 	log_combat(user, target, "attempted to strap a feeding mask onto")
 	if(!do_after(user, equip_delay_other, target) || !can_strap_onto(target, user))
@@ -67,7 +70,6 @@
 	log_combat(user, target, "strapped a feeding mask onto")
 	return TRUE
 
-/// Whether the mask fits on target. Tells user why if it doesn't
 /obj/item/clothing/mask/feeding_mask/proc/can_strap_onto(mob/living/carbon/target, mob/living/user)
 	if(target.is_mouth_covered(ITEM_SLOT_HEAD))
 		target.balloon_alert(user, "mouth is covered!")

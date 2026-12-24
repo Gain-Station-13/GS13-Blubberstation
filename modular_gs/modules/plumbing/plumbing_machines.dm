@@ -67,7 +67,9 @@
 	density = TRUE
 	use_internal_storage = TRUE
 	processing_flags = START_PROCESSING_MANUALLY
-	/// Set when unwrenched while attached. Stops the flow, but we still have to process to check the hose's range
+	mask_lockable = TRUE
+	tube_range = 3
+	/// Unwrenched with someone attached. No flow, but keep processing so the hose can still pop out
 	var/flow_stopped = FALSE
 
 /obj/machinery/iv_drip/gs13/ui_interact(mob/user, datum/tgui/ui)
@@ -225,6 +227,7 @@
 	icon_state = "milk"
 	base_icon_state = "milk"
 	mode = IV_TAKING
+	mask_lockable = FALSE
 
 /obj/machinery/iv_drip/gs13/plumbing_milker/Initialize(mapload, bolt, layer)
 	. = ..()
