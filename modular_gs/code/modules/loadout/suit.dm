@@ -96,6 +96,10 @@
 	name = "Internal Revenue Service Jacket"
 	item_path = /obj/item/clothing/suit/costume/irs
 
+/datum/loadout_item/suit/taur_blanket
+	name = "Taur Blanket"
+	item_path = /obj/item/clothing/suit/taur_blanket
+
 // PREMIUM
 
 /datum/loadout_item/suit/costume/pirate/captain

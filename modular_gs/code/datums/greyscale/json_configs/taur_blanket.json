@@ -1,0 +1,10 @@
+{
+	"long_skirt": [
+		{
+			"type": "icon_state",
+			"icon_state": "taur_blanket",
+			"blend_mode": "overlay",
+			"color_ids": [1]
+		}
+	]
+}
