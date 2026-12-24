@@ -67,6 +67,10 @@
 	density = TRUE
 	use_internal_storage = TRUE
 	processing_flags = START_PROCESSING_MANUALLY
+	mask_lockable = TRUE
+	tube_range = 3
+	/// Unwrenched with someone attached. No flow, but keep processing so the hose can still pop out
+	var/flow_stopped = FALSE
 
 /obj/machinery/iv_drip/gs13/ui_interact(mob/user, datum/tgui/ui)
 	return
@@ -120,7 +124,8 @@
 /obj/machinery/iv_drip/gs13/wrench_act(mob/living/user, obj/item/tool)
 	if(default_unfasten_wrench(user, tool) != SUCCESSFUL_UNFASTEN)
 		return ITEM_INTERACT_BLOCKING
-	if(anchored)
+	flow_stopped = !anchored && !isnull(attachment)
+	if(anchored || attachment)
 		begin_processing()
 	else
 		end_processing()
@@ -161,6 +166,7 @@
 	qdel(attachment)
 	var/datum/iv_drip_attachment/feeder/feeder_attachment = new(src, target)
 	attachment = feeder_attachment
+	flow_stopped = FALSE
 
 	START_PROCESSING(SSmachines, src)
 	update_appearance(UPDATE_ICON)
@@ -187,7 +193,7 @@
 		return PROCESS_KILL
 
 	var/atom/attached_to = attachment.attached_to
-	if(!(get_dist(src, attached_to) <= 3 && isturf(attached_to.loc)))
+	if(!is_attached_in_range())
 		if(isliving(attached_to))
 			to_chat(attached_to, span_userdanger("The feeding hose drops to the floor."))
 		else
@@ -195,6 +201,9 @@
 
 		detach_iv()
 		return PROCESS_KILL
+
+	if(flow_stopped)
+		return
 
 	var/datum/reagents/drip_reagents = get_reagents()
 	if(!drip_reagents)
@@ -218,6 +227,7 @@
 	icon_state = "milk"
 	base_icon_state = "milk"
 	mode = IV_TAKING
+	mask_lockable = FALSE
 
 /obj/machinery/iv_drip/gs13/plumbing_milker/Initialize(mapload, bolt, layer)
 	. = ..()
@@ -233,13 +243,16 @@
 		return PROCESS_KILL
 
 	var/atom/attached_to = attachment.attached_to
-	if(!(get_dist(src, attached_to) <= 3 && isturf(attached_to.loc)))
+	if(!is_attached_in_range())
 		if(isliving(attached_to))
 			to_chat(attached_to, span_userdanger("The milking tubes drop to the floor."))
 		else
 			visible_message(span_warning("[attached_to] is detached from [src]."))
 		detach_iv()
 		return PROCESS_KILL
+
+	if(flow_stopped)
+		return
 
 	var/datum/reagents/drip_reagents = get_reagents()
 	if(!drip_reagents)
