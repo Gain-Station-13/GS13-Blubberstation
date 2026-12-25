@@ -21,10 +21,11 @@
 	update_worn_oversuit()
 
 /obj/item/organ/genital/proc/update_size_from_weight(size_change)
-	if (max_genital_size > 0 && (set_genital_size + size_change) >= max_genital_size)
+	var/desired_size = set_genital_size + size_change + owner.inflation_stage
+	if (max_genital_size > 0 && desired_size >= max_genital_size)
 		set_size(max_genital_size)
 	else
-		set_size(size_change + set_genital_size)
+		set_size(desired_size)
 
 /**
  * Handles applying and removing the appropriate weight stage trait
