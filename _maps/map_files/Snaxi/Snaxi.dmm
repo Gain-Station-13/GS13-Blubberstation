@@ -66007,9 +66007,6 @@
 	},
 /turf/open/floor/iron/dark/textured,
 /area/station/hallway/primary/aft)
-"uGW" = (
-/turf/open/openspace,
-/area/icemoon/surface/outdoors)
 "uGY" = (
 /obj/effect/turf_decal/siding/white{
 	color = "#8b8b8b";
@@ -255731,9 +255728,9 @@ aGM
 nhp
 nhp
 rGj
-uGW
-uGW
-uGW
+uTU
+uTU
+uTU
 lJL
 nhp
 nhp
@@ -255988,9 +255985,9 @@ aGM
 nhp
 nhp
 rGj
-uGW
-uGW
-uGW
+uTU
+uTU
+uTU
 lJL
 nhp
 nhp
@@ -256245,9 +256242,9 @@ aGM
 nhp
 nhp
 rGj
-uGW
-uGW
-uGW
+uTU
+uTU
+uTU
 lJL
 nhp
 nhp

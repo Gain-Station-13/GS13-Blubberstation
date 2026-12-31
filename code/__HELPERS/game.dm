@@ -260,6 +260,10 @@
 	else if(environment.moles[/datum/gas/water_vapor] && environment.moles[/datum/gas/water_vapor] >= 1)
 		. = TRUE
 	//BUBBERSTATION ADDITION MOONSTATION COMPATIBILITY END.
+	// GS13 EDIT START - makes snaxi compatible with low pressure pka damage
+	else if(SSmapping.current_map.map_name == "Snow Taxi" && environment.return_temperature() < 250 + 10)	// maximum snaxi temp + 10 as buffer
+		. = TRUE
+	// GS13 EDIT END
 
 ///Find an obstruction free turf that's within the range of the center. Can also condition on if it is of a certain area type.
 /proc/find_obstruction_free_location(range, atom/center, area/specific_area)
