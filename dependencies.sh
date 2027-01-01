@@ -38,5 +38,5 @@ export CUTTER_VERSION=v5.0.1
 export OPENDREAM_REPO="Arturlang/OpenDream"
 
 #OpenDream git tag
-export OPENDREAM_VERSION=good-2026-12-18-3
+export OPENDREAM_VERSION=v0.13.0
 
