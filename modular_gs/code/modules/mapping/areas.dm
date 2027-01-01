@@ -215,7 +215,7 @@
 	default_gravity = STANDARD_GRAVITY
 	flags_1 = NONE
 	area_flags_mapping = UNIQUE_AREA | FLORA_ALLOWED
-	ambience_index = AMBIENCE_ICEMOON
+	ambience_index = AMBIENCE_SNAXI
 	sound_environment = SOUND_AREA_ICEMOON
 	ambient_buzz = 'sound/ambience/lavaland/magma.ogg'
 	allow_shuttle_docking = TRUE
