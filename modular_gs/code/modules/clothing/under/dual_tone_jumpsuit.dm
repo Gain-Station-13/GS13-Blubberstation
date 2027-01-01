@@ -51,20 +51,21 @@
 /obj/item/clothing/under/dual_tone/get_butt_alt()
 	return ""
 
-/obj/item/clothing/under/dual_tone/get_belly_size(obj/item/organ/genital/G)
-	var/size = G.genital_size
+/obj/item/clothing/under/dual_tone/get_belly_size(obj/item/organ/genital/belly)
 	var/shape = "soft"
+
+	switch (belly.bodypart_overlay.sprite_datum)
+		if(/datum/sprite_accessory/genital/belly/belly_teshari)
+			shape = "teshbelly"
+
+	return shape
+
+/obj/item/clothing/under/dual_tone/get_belly_size(obj/item/organ/genital/belly)
+	var/size = belly.genital_size
+	var/shape = get_belly_shape(belly)
 	var/stuffed_modifier = 0
 
-	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/round))
-		shape = "round"
-	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/smooth_noarms))
-		shape = "smoothnoarms"
-	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
-		shape = "teshbelly"
-	else
-		shape = "soft" // without this bellies break and I gotta fix that before the next round or im fucking dead dude why do butts and breasts work but not these without the else clause.
-	switch(G.owner.fullness)
+	switch(belly.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
 			stuffed_modifier = 0
 		if(FULLNESS_LEVEL_BEEG to FULLNESS_LEVEL_NOMOREPLZ) // Take the stuffed sprite of size + 1

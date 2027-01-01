@@ -52,3 +52,14 @@
 	for (var/i = 1, i < 3, i++) // layering hell because god hates spriters.
 		modular_icon_state = modular_icon + "-" + num2text(i)
 		add_modular_overlay(user, modular_icon_state, modular_layer, suit_colors[i])
+
+/obj/item/clothing/under/dual_tone/swimwear/get_belly_size(obj/item/organ/genital/belly)
+	var/shape = "soft"
+
+	switch (belly.bodypart_overlay.sprite_datum)
+		if(/datum/sprite_accessory/genital/belly/round)
+			shape = "round"
+		if(/datum/sprite_accessory/genital/belly/smooth_noarms)
+			shape = "smoothnoarms"
+
+	return shape

@@ -189,16 +189,22 @@
 /obj/item/proc/get_modular_belly(obj/item/organ/genital/genital)
 	return "belly_[get_belly_size(genital)][get_belly_alt()]"
 
+/obj/item/proc/get_belly_shape(obj/item/organ/genital/belly)
+	var/shape = "soft"
+
+	switch (belly.bodypart_overlay.sprite_datum)
+		if(/datum/sprite_accessory/genital/belly/round)
+			shape = "round"
+		if(/datum/sprite_accessory/genital/belly/belly_teshari)
+			shape = "teshbelly"
+
+	return shape
+
 //General function to get the appropriate shape and size for the belly, accounting for fullness
 /obj/item/proc/get_belly_size(obj/item/organ/genital/belly)
 	var/size = belly.genital_size
-	var/shape = "soft"
+	var/shape = get_belly_shape(belly)
 	var/stuffed_modifier = 0
-
-	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/round))
-		shape = "round"
-	if(istype(belly.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
-		shape = "teshbelly"
 
 	switch(belly.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
