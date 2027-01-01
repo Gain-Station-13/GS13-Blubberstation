@@ -377,6 +377,7 @@
 #include "weird_food.dm"
 #include "wizard_loadout.dm"
 // GS13 EDIT
+#include "~gs\feeding_mask.dm"
 #include "~gs\helplessness.dm"
 // GS13 END EDIT
 // SKYRAT EDIT START

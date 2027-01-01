@@ -81,6 +81,12 @@
 	crate_name = "sop books crate"
 
 */
+/datum/supply_pack/goody/feeding_mask
+	name = "Locking Feeding Mask Single-Pack"
+	desc = "A mask that keeps unruly livestock from wriggling off their feeding tube. Locks behind the head, hoof-proof. Feeding tube not included."
+	cost = PAYCHECK_CREW * 2
+	contains = list(/obj/item/clothing/mask/feeding_mask)
+
 /datum/supply_pack/goody/fat_incense
 	name = "Bloat censer"
 	desc = "A recreational bloat censer. Put some wood or paper in, light it up and breathe deep. GATO is not responsible for being yelled at by Atmospheric Technicians."

@@ -20,6 +20,7 @@
 		/datum/design/bluespace_collar_receiver,
 		/datum/design/bluespace_collar_transmitter,
 		/datum/design/berry_collar,
+		/datum/design/feeding_mask,
 		)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_3_POINTS)
 	required_items_to_unlock = list(
