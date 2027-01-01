@@ -1,0 +1,55 @@
+name: Setup OpenDream
+description: Build OpenDream using the repository and ref specified in `dependencies.sh`
+
+inputs:
+  server:
+    description: "Also build the server (needed to run the game, not to lint it)"
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve OpenDream version
+      shell: bash
+      run: |
+        source dependencies.sh
+        OPENDREAM_URL="https://github.com/$OPENDREAM_REPO"
+        OPENDREAM_COMMIT=$(git ls-remote "$OPENDREAM_URL" "$OPENDREAM_VERSION" "$OPENDREAM_VERSION^{}" | tail -n 1 | cut -f 1)
+        if [ -z "$OPENDREAM_COMMIT" ]; then
+          # Not a branch or a tag, so it has to be a commit
+          OPENDREAM_COMMIT="$OPENDREAM_VERSION"
+        fi
+        echo "OPENDREAM_URL=$OPENDREAM_URL" >> $GITHUB_ENV
+        echo "OPENDREAM_COMMIT=$OPENDREAM_COMMIT" >> $GITHUB_ENV
+        echo "OPENDREAM_DIR=$HOME/OpenDream" >> $GITHUB_ENV
+    - name: Restore OpenDream cache
+      id: opendream-cache
+      uses: actions/cache@v6
+      with:
+        path: ~/OpenDream
+        key: ${{ runner.os }}-opendream-${{ env.OPENDREAM_COMMIT }}-server-${{ inputs.server }}
+    - name: Fetch OpenDream
+      if: steps.opendream-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        git init -q "$OPENDREAM_DIR"
+        cd "$OPENDREAM_DIR"
+        git fetch -q --depth 1 "$OPENDREAM_URL" "$OPENDREAM_COMMIT"
+        git checkout -q FETCH_HEAD
+        git submodule update -q --init --recursive --depth 1
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: ${{ env.OPENDREAM_DIR }}/global.json
+    - name: Build the OpenDream compiler
+      if: steps.opendream-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: dotnet build "$OPENDREAM_DIR/DMCompiler/DMCompiler.csproj" -c Release -p:NuGetAudit=false -v q
+    - name: Build the OpenDream server
+      if: steps.opendream-cache.outputs.cache-hit != 'true' && inputs.server == 'true'
+      shell: bash
+      run: dotnet build "$OPENDREAM_DIR/OpenDreamServer/OpenDreamServer.csproj" -c Release -p:NuGetAudit=false -v q
+    - name: Add the OpenDream compiler to PATH
+      shell: bash
+      run: echo "$OPENDREAM_DIR/bin/DMCompiler" >> $GITHUB_PATH

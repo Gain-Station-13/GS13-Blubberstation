@@ -5,9 +5,9 @@
 
 # byond version. Also must be updated in .tgs.yml
 export BYOND_MAJOR=516
-# GS13 EDIT: minimum compiler version is 1689
+# GS13 EDIT: minimum compiler version is 1693
 # export BYOND_MINOR=1685
-export BYOND_MINOR=1689
+export BYOND_MINOR=1693
 # GS13 END EDIT
 
 #rust_g git tag
@@ -33,4 +33,10 @@ export CUTTER_REPO=spacestation13/hypnagogic
 
 #hypnagogic git tag
 export CUTTER_VERSION=v5.0.1
+
+#OpenDream repo
+export OPENDREAM_REPO="Arturlang/OpenDream"
+
+#OpenDream git tag
+export OPENDREAM_VERSION=v0.13.0
 

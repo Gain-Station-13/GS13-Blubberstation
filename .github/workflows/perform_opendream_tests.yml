@@ -1,0 +1,24 @@
+name: Run OpenDream Tests
+
+on:
+  workflow_call:
+    inputs:
+      maps:
+        required: true
+        type: string
+      map_config:
+        required: true
+        type: string
+
+jobs:
+  run:
+    uses: ./.github/workflows/run_opendream_tests.yml
+
+    strategy:
+      fail-fast: false
+      matrix:
+        map: ${{ fromJSON(inputs.maps).paths }}
+
+    with:
+      map: ${{ matrix.map }}
+      map_config: ${{ inputs.map_config }}

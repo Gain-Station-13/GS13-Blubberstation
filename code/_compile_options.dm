@@ -165,7 +165,7 @@
 #warn compiling in TESTING mode. testing() debug messages will be visible.
 #endif
 
-#if defined(CIBUILDING) && !defined(OPENDREAM)
+#if defined(CIBUILDING) // GS13 EDIT removes this: && !defined(OPENDREAM)
 #define UNIT_TESTS
 #endif
 

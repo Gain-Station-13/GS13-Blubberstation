@@ -61,6 +61,14 @@ jobs:
       map_config: ${{ needs.collect_data.outputs.map_config }}
       max_required_byond_client: ${{ needs.collect_data.outputs.max_required_byond_client }}
 
+  run_opendream_tests:
+    name: OpenDream Tests
+    needs: collect_data
+    uses: ./.github/workflows/perform_opendream_tests.yml
+    with:
+      maps: ${{ needs.collect_data.outputs.maps }}
+      map_config: ${{ needs.collect_data.outputs.map_config }}
+
   run_alternate_tests:
     if: needs.collect_data.outputs.alternate_tests != '[]'
     name: Alternate Tests
