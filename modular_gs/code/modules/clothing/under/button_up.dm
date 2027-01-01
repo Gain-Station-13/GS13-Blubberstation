@@ -14,6 +14,7 @@
 	armor_type = /datum/armor/clothing_under
 	greyscale_config = /datum/greyscale_config/button_up
 	greyscale_config_worn = /datum/greyscale_config/button_up/worn
+	greyscale_config_worn_teshari = /datum/greyscale_config/button_up/worn/teshari
 	greyscale_config_worn_digi = /datum/greyscale_config/button_up/worn/digi
 	greyscale_config_worn_taur_snake = /datum/greyscale_config/button_up/worn/taur_snake
 
@@ -26,6 +27,10 @@
 	name = "Button Up Suit (Worn)"
 	icon_file = 'modular_gs/icons/mob/modclothes/button_up_worn.dmi'
 
+/datum/greyscale_config/button_up/worn/teshari
+	name = "Button Up Suit (Worn)(Teshari)"
+	icon_file = 'modular_gs/icons/mob/modclothes/button_up_worn_teshari.dmi'
+
 /datum/greyscale_config/button_up/worn/digi
 	name = "Button Up Suit (Worn)(Digi)"
 	icon_file = 'modular_gs/icons/mob/modclothes/button_up_digi.dmi'
@@ -37,13 +42,13 @@
 /obj/item/clothing/under/dual_tone/button_up/add_modular_overlays(mob/living/carbon/user, modular_icon, modular_layer, sprite_color, organ_slot)
 	var/list/suit_colors = SSgreyscale.ParseColorString(greyscale_colors)
 	var/modular_icon_state
-	
+
 	add_modular_overlay(user, modular_icon, modular_layer, "#FFFFFF")
 	var/obj/item/organ/genital/organ = user.get_organ_slot(organ_slot)
 	var/color = organ.bodypart_overlay.draw_color
 	if (islist(color))
 		color = color[1]
-	
+
 	modular_icon_state = (modular_icon + "-4")
 	add_modular_overlay(user, modular_icon_state, modular_layer, color)
 
