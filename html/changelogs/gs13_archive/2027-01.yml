@@ -1,0 +1,5 @@
+2027-01-01:
+  Swan:
+  - rscadd: PKAs no longer lose their damage on Snow Taxi. Whenever that map is played,
+      all PKAs will keep their damage as long as they are operating in temperatures
+      below 260 kelvin (snaxi can spawn with a maximum ambient temp of 250)

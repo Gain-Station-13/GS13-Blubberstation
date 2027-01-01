@@ -208,4 +208,4 @@ GLOBAL_LIST_INIT(ambience_assoc,list(
 	AMBIENCE_SPACE = GLOB.space_ambience,
 	AMBIENCE_SPOOKY = GLOB.spooky_ambience,
 	AMBIENCE_SNAXI = GLOB.snaxi_ambience,
-))
+	AMBIENCE_SNAXI = GLOB.snaxi_ambience, // GS13 EDIT - adds snaxi ambience
