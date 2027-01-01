@@ -53,10 +53,10 @@
 		modular_icon_state = modular_icon + "-" + num2text(i)
 		add_modular_overlay(user, modular_icon_state, modular_layer, suit_colors[i])
 
-/obj/item/clothing/under/dual_tone/swimwear/get_belly_size(obj/item/organ/genital/belly)
+/obj/item/clothing/under/dual_tone/swimwear/get_belly_shape(obj/item/organ/genital/belly)
 	var/shape = "soft"
 
-	switch (belly.bodypart_overlay.sprite_datum)
+	switch (belly.bodypart_overlay.sprite_datum.type)
 		if(/datum/sprite_accessory/genital/belly/round)
 			shape = "round"
 		if(/datum/sprite_accessory/genital/belly/smooth_noarms)

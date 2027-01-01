@@ -48,3 +48,12 @@
 	for (var/i = 2, i < 8, i++)
 		modular_icon_state = modular_icon + "-" + num2text(i)
 		add_modular_overlay(user, modular_icon_state, modular_layer, suit_colors[i-1])
+
+/obj/item/clothing/under/dual_tone/bunny_suit/get_belly_shape(obj/item/organ/genital/belly)
+	var/shape = "soft"
+
+	switch (belly.bodypart_overlay.sprite_datum.type)
+		if(/datum/sprite_accessory/genital/belly/round)
+			shape = "round"
+
+	return shape
