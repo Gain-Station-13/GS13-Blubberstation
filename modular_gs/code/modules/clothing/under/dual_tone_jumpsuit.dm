@@ -62,7 +62,8 @@
 		shape = "smoothnoarms"
 	if(istype(G.bodypart_overlay.sprite_datum, /datum/sprite_accessory/genital/belly/belly_teshari))
 		shape = "teshbelly"
-
+	else
+		shape = "soft" // without this bellies break and I gotta fix that before the next round or im fucking dead dude why do butts and breasts work but not these without the else clause.
 	switch(G.owner.fullness)
 		if(FULLNESS_LEVEL_BLOATED to FULLNESS_LEVEL_BEEG) // Take the stuffed sprite of the same size
 			stuffed_modifier = 0
