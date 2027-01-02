@@ -3,3 +3,9 @@
 	insert_preposition = "on"
 	max_slots = 40
 	max_total_storage = 80
+
+
+/datum/storage/mobility_scooter
+	max_slots = 3
+	max_specific_storage = WEIGHT_CLASS_SMALL
+	silent = FALSE
