@@ -32,3 +32,12 @@
 	materials = list(/datum/material/plastic = SHEET_MATERIAL_AMOUNT)
 	build_path = /obj/item/reagent_containers/cup/paper_cup/super_extra_big
 	category = list("initial","Dinnerware")
+
+/datum/design/handpump
+	name = /obj/item/handpump::name
+	build_type = AUTOLATHE | AWAY_LATHE
+	materials = /obj/item/handpump::custom_materials
+	build_path = /obj/item/handpump
+	category = list(
+		RND_CATEGORY_EQUIPMENT + RND_SUBCATEGORY_EQUIPMENT_MISC
+	)
